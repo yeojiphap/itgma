@@ -1283,6 +1283,37 @@ main.inroom #notice,main.nocomp #notice{pointer-events:auto;padding-bottom:10px}
 .ask .akst.err{color:#d33}
 .ask .aklog{font-size:13px;color:var(--mute)}
 .ask .aklog li{margin:4px 0;word-break:break-all}
+
+/* ---------- 넓은 화면(웹 1200px 이상): 왼쪽 큰 달력 · 가운데 할 일 · 오른쪽 기록 요약. 앱(WebView)에서는 켜지지 않는다 ---------- */
+.dk{display:none}
+html.dkon body>.wrap{gap:24px;max-width:1560px;margin:0 auto}
+html.dkon .dk{display:block;position:sticky;top:0;align-self:flex-start;padding-top:28px}
+html.dkon .dkL{order:-1;flex:1 1 0;min-width:0;max-width:700px;height:100vh;display:flex;flex-direction:column;padding-bottom:16px;overflow:auto}
+html.dkon .dkL .calhd{margin-top:0}
+html.dkon .dkL .cal{flex:1 0 auto;margin:0}
+html.dkon .dkL .calleg{margin:0 0 6px}
+html.dkon .dkL .cal.full .cell{padding:4px 3px;border-radius:8px;cursor:pointer}
+html.dkon .dkL .cal.full .cell.sel{padding:3px 2px}
+html.dkon .dkL .cal.full .cell:hover{border-color:var(--mute)}
+html.dkon .dkL .cal.full .cell .ev{font-size:11.5px;line-height:17px;padding:0 4px;text-overflow:ellipsis;letter-spacing:0;box-shadow:inset 2px 0 0 var(--cm,transparent)}
+/* 칸이 좁을 땐 시간을 빼고 제목만(잘라서) 보여 준다 */
+@media(max-width:1399px){html.dkon .dkL .cal.full .cell .ev{text-overflow:clip;padding:0 3px;font-size:11px}html.dkon .dkL .cal.full .cell .ev i{display:none}}
+html.dkon .dkR{width:240px;flex:none}
+.dkR h3{margin:0;font-size:17px}
+.dkR .kpi{margin-top:12px}.dkR .kpi div{padding:10px 12px}.dkR .kpi b{font-size:20px}
+.dkR h4{font-size:13px;color:var(--mute);font-weight:500;margin:18px 0 0}
+.dkR .chart{grid-template-columns:repeat(7,minmax(0,1fr));height:104px}
+.dkR .chart div{cursor:pointer}
+.dkbtns{display:grid;gap:8px;margin-top:18px}
+.dkbtns button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:0 12px;text-align:left;cursor:pointer}
+.dkbtns button small{color:var(--mute);font-size:12px;white-space:nowrap}
+.dkbtns button:hover{border-color:var(--mute)}
+html.dkon .side{display:none}
+html.dkon .side.show{display:grid;position:fixed;inset:0;z-index:20;background:#0E0B12;width:auto;place-content:center;gap:12px;padding:14px 20px;overflow:auto}
+html.dkon .side.show>div,html.dkon .side.show>.phone2{width:290px}
+html.dkon .side.show .lkhd h3,html.dkon .side.show .cap{color:#fff}html.dkon .side.show .cap{opacity:.8;text-align:center}
+html.dkon .side.show .lkseg button{color:#fff}html.dkon .side.show .lkseg button.on{background:#fff;color:#111}
+html.dkon #lockclose{display:inline}
 </style>
 </head>
 <body>
@@ -1307,6 +1338,8 @@ main.inroom #notice,main.nocomp #notice{pointer-events:auto;padding-bottom:10px}
       <div class="opt"><span class="small" data-noemo><svg class="micsvg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg> 누르고 "내일 3시 치과"처럼 말해도 돼요</span><button type="button" class="catbtn" id="catBtn" aria-expanded="false" aria-controls="catPick"><i></i>카테고리</button></div>
     </div>
   </main>
+  <aside class="dk dkL" id="dkL" aria-label="월 달력"></aside>
+  <aside class="dk dkR" id="dkR" aria-label="기록 요약"></aside>
   <aside class="side" id="side" aria-label="잠금화면·위젯 미리보기">
     <div class="lkhd"><div><h3 class="j">미리보기</h3><div class="cap">앱을 설치하면 이렇게 보여요</div></div><button type="button" class="x2 lockbtn" id="lockclose" aria-label="닫기"><svg class="xi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
     <div class="seg lkseg j" id="lkseg"><button type="button" data-lk="lock" class="on">잠금화면</button><button type="button" data-lk="home">홈 화면</button><button type="button" data-lk="and">갤럭시</button><button type="button" data-lk="alarm">알람</button></div>
@@ -3038,7 +3071,42 @@ function render(){try{ensureEco();updateLog();qstTick()}catch(e){}
   /* 머리말 진행 막대: 오늘 할 일이 있으면 보이고, 방 탭은 숨긴다. 오늘 탭은 진행률 원이 대신하므로 막대는 숨기고 연간 목표 칩만 남긴다 */
   {const pg=document.querySelector('.prog'),ringOn=mode==='list'&&!(qOn&&norm(q))&&sum.total;pg.classList.toggle('ronly',!!ringOn);pg.style.display=(mode==='room'||(mode==='stat'||mode==='ask')&&!(qOn&&norm(q))||!sum.total||ringOn&&$('ygchip').hidden)?'none':''}
   if(mode==='cal'&&calSub==='month')requestAnimationFrame(fitMonth);
+  try{dkDraw()}catch(e){}
 }
+/* ---------- 넓은 화면(웹 1200px 이상) 3칸 배치 ---------- */
+const dkMQ=!NAT&&window.matchMedia?matchMedia('(min-width:1200px)'):null;
+function dkOn(){return !!(dkMQ&&dkMQ.matches)}
+/* 맞추기 코드는 이 뒤에서 정의된다. 첫 그리기 때는 아직 없을 수 있다 */
+function dkSy(){try{return syOK()}catch(e){return false}}
+function dkDraw(){const on=dkOn(),L=$('dkL'),R=$('dkR');if(!L||!R)return;
+  document.documentElement.classList.toggle('dkon',on);
+  if(!on){if(L.innerHTML)L.innerHTML='';if(R.innerHTML)R.innerHTML='';return}
+  /* 왼쪽: 월 달력. 가운데가 '달력' 탭일 때만 고른 날을 표시하고, 아니면 오늘을 표시한다 */
+  const sv=selDay,sc=L.scrollTop;if(mode!=='cal')selDay=today();let h;try{h=monthHTML()}finally{selDay=sv}
+  const wk=(h.match(/data-weeks="(\d)"/)||[])[1]||6;
+  L.innerHTML=h.replace('id="mcal"','id="dkcal" style="grid-template-rows:auto repeat('+wk+',minmax(74px,1fr))"');L.scrollTop=sc;
+  /* 오른쪽: 기록 요약 */
+  const t=today(),G=S.log||{},sum=summary(),keys=Object.keys(G).filter(k=>k<=t&&G[k].t>0),allD=keys.reduce((a,k)=>a+G[k].d,0);
+  const bars=[...Array(7)].map((_,i)=>ymd(addD(pd(t),i-6))).map(k=>{const e=G[k],r=e&&e.t?e.d/e.t:0,d=pd(k);return `<div data-goday="${k}" role="button" tabindex="0" aria-label="${dateLabel(k)} ${e&&e.t?Math.round(r*100)+'%':'기록 없음'}, 그날 보기" title="${k} ${e?e.d+'/'+e.t:'기록 없음'}"><span>${e&&e.t?Math.round(r*100):''}</span><i class="${r?'':'zero'}" style="height:${Math.max(2,r*64)}px"></i><span class="${k===t?'td':''}">${d.getDate()}</span></div>`}).join('');
+  R.innerHTML=`<h3 class="j">기록</h3><div class="kpi">
+    <div><small>오늘</small><b class="j">${sum.done}<em>/ ${sum.total}</em></b></div>
+    <div><small>연속</small><b class="j">${streakDays()}<em>일</em></b></div>
+    <div><small>떡</small><b class="j">${S.coins||0}<em>개</em></b></div>
+    <div><small>누적 완료</small><b class="j">${allD}<em>개</em></b></div>
+  </div>
+  <h4>최근 7일 달성률</h4><div class="chart">${bars}</div>
+  <div class="dkbtns"><button type="button" data-dk="stat">기록 자세히 보기<small>›</small></button><button type="button" data-dk="sync">폰과 맞추기<small>${dkSy()?'연결됨':'연결 안 됨'} ›</small></button><button type="button" data-dk="lock">폰 화면 미리보기<small>›</small></button></div>`;
+}
+if(dkMQ){const ch=()=>{$('side').classList.remove('show');try{dkDraw()}catch(e){}render()};dkMQ.addEventListener?dkMQ.addEventListener('change',ch):dkMQ.addListener(ch)}
+function dkGo(k){if(!/^\d{4}-\d\d-\d\d$/.test(k||''))return;qClose();selDay=k;const d=pd(k);calM=new Date(d.getFullYear(),d.getMonth(),1);mode=k===today()?'list':'cal';LS.set('pj:mode',mode);render();window.scrollTo({top:0,behavior:rmoR()?'auto':'smooth'})}
+$('dkL').addEventListener('click',e=>{const g=a=>e.target.closest('['+a+']');let b;
+  if((b=g('data-ccal'))){const v=b.dataset.ccal;calCat=calCat===v?null:v;render();return}
+  if((b=g('data-cm'))){const v=b.dataset.cm;calM=new Date(calM.getFullYear(),calM.getMonth()+ +v,1);render();const nb=$('dkL').querySelector('[data-cm="'+v+'"]');if(nb)nb.focus({preventScroll:true});return}
+  if(g('data-today')){dkGo(today());return}
+  if((b=g('data-day'))){dkGo(b.dataset.day)}});
+$('dkR').addEventListener('click',e=>{const g=a=>e.target.closest('['+a+']');let b;
+  if((b=g('data-goday'))){dkGo(b.dataset.goday);return}
+  if((b=g('data-dk'))){const k=b.dataset.dk;if(k==='stat'){qClose();mode='stat';LS.set('pj:mode',mode);render()}else if(k==='sync')syOpenUI();else if(k==='lock'){drawLock(summary());$('side').classList.add('show')}}});
 let qOn=false,q='',qM=null;
 function goDay(k){if(!/^\d{4}-\d\d-\d\d$/.test(k||''))return;qClose();mode='cal';LS.set('pj:mode',mode);selDay=k;const d=pd(k);calM=new Date(d.getFullYear(),d.getMonth(),1);calSub='day';LS.set('pj:calsub',calSub);render();window.scrollTo({top:0,behavior:'smooth'})}
 /* 카드처럼 생긴 div 버튼(role=button)은 키보드 Enter·스페이스로도 누를 수 있게 */
@@ -3063,7 +3131,7 @@ const tipOK=k=>{const d=tipDay();return !d||d===k};
 function tipMark(k){if(tipDay()!==k)LS.set('pj:tipDay',{d:today(),k})}
 /* 첫 할 일 시트를 '나중에'로 닫은 날(pj:fstSkip)은 같은 질문(첫 할 일 안내·빈 화면 예시)을 다시 띄우지 않는다 */
 const fstSkipToday=()=>LS.get('pj:fstSkip',null)===today();
-function tipKey(){if(!S.onboarded||mode==='list'&&askNow())return '';const tp=S.tips||{};let k=mode;if(mode==='list'){if(!S.todos.length){if(fstSkipToday())return '';k='list'}else return ''}return TIPS[k]&&!tp[k]&&tipOK(k)?k:''}
+function tipKey(){if(!S.onboarded||mode==='list'&&askNow())return '';const tp=S.tips||{};let k=mode;if(mode==='list'){if(!S.todos.length){if(fstSkipToday())return '';k='list'}else return ''}if(k==='cal'&&dkOn())return '';return TIPS[k]&&!tp[k]&&tipOK(k)?k:''}
 /* 입력 예시는 FIRST_EX 한 세트(첫 할 일 시트·안내 배너·빈 화면 공통), 누르면 어디서든 바로 추가 */
 const exBtns=(xs,cls)=>`<div class="tipex${cls}">${xs.map(x=>`<button type="button" data-tipex="${esc(x)}" aria-label="${esc(x)} 바로 추가"><span>${esc(x)}</span><span class="fsta" aria-hidden="true">＋</span></button>`).join('')}</div>`;
 /* 스토어에 새 버전이 있으면(앱이 알려 줌) 맨 위에 한 장. '나중에'를 누르면 그 버전은 다시 안 띄운다 */
@@ -3121,6 +3189,7 @@ function calLegend(){if(!(S.cats||[]).length)return '';if(calCat&&calCat!=='none
   return `<div class="crow calleg" role="group" aria-label="카테고리로 거르기">${[...S.cats.map(c=>[c.id,c.name,c.color]),['none','미분류','none']].map(([id,nm,col])=>`<button type="button" class="cchip sm cp-${col} ${calCat===id?'on':''} ${calCat&&calCat!==id?'dim':''}" data-ccal="${id}" aria-pressed="${calCat===id}"><i></i>${esc(nm)}</button>`).join('')}</div>`}
 function calHTML(){
   const seg=`<div class="seg j" role="tablist">${[['month','월별'],['day','일별']].map(([k,n])=>`<button type="button" data-sub="${k}" class="${calSub===k?'on':''}" aria-selected="${calSub===k}">${n}</button>`).join('')}</div>`;
+  if(dkOn())return dayHTML();
   return seg+(calSub==='day'?dayHTML():monthHTML());
 }
 /* 나라별 공휴일(2025~2032, python holidays 0.111로 만든 표, 인터넷 없이 씀). 값: [이름, "YYYYMMDD이름|..."] */
@@ -3434,7 +3503,7 @@ $('view').addEventListener('click',e=>{
   if(g('data-updgo')){nat({t:'upd'});return}
   if(g('data-updlater')){LS.set('pj:updSkip',updV);render();notice('ok','다음 새 버전이 나오면 다시 알려 드릴게요');return}
   if((b=g('data-tipgo'))){const k=b.dataset.tipgo;S.tips=Object.assign({},S.tips,{[k]:1});save();
-    if(k==='cal'){selDay=today();const d=pd(selDay);calM=new Date(d.getFullYear(),d.getMonth(),1);calSub='day';LS.set('pj:calsub',calSub);render();window.scrollTo({top:0,behavior:'smooth'})}
+    if(k==='cal'){selDay=today();const d=pd(selDay);calM=new Date(d.getFullYear(),d.getMonth(),1);if(!dkOn()){calSub='day';LS.set('pj:calsub',calSub)}render();window.scrollTo({top:0,behavior:'smooth'})}
     else if(k==='room'){roomTab='char';render();const bc=document.querySelector('.boxc');if(bc)bc.scrollIntoView({block:'center',behavior:rmoR()?'auto':'smooth'})}
     else if(k==='stat'){statTab='year';statYear=new Date().getFullYear();render();const e=document.querySelector('[data-ygedit]');if(e&&e.textContent.trim()==='세우기'){e.click();const f=$('ygform');if(f){f.scrollIntoView({block:'center',behavior:rmoR()?'auto':'smooth'});const i=$('yg_done');if(i)i.focus({preventScroll:true})}}}
     else render();return}
@@ -3446,7 +3515,7 @@ $('view').addEventListener('click',e=>{
   if((b=g('data-sub'))){calSub=b.dataset.sub;LS.set('pj:calsub',calSub);render();return}
   if((b=g('data-today'))){selDay=today();const d=new Date();calM=new Date(d.getFullYear(),d.getMonth(),1);render();return}
   if((b=g('data-dm'))){selDay=ymd(addD(pd(selDay),+b.dataset.dm));const d=pd(selDay);calM=new Date(d.getFullYear(),d.getMonth(),1);render();return}
-  if((b=g('data-day'))){const fromMonth=calSub==='month';selDay=b.dataset.day;const d=pd(selDay);calM=new Date(d.getFullYear(),d.getMonth(),1);if(fromMonth){calSub='day';LS.set('pj:calsub',calSub)}render();return}
+  if((b=g('data-day'))){const fromMonth=calSub==='month'&&!dkOn();selDay=b.dataset.day;const d=pd(selDay);calM=new Date(d.getFullYear(),d.getMonth(),1);if(fromMonth){calSub='day';LS.set('pj:calsub',calSub)}render();return}
   if((b=g('data-fcmin'))){S.fcMin=+b.dataset.fcmin;save();render();return}
   if((b=g('data-fcstart'))){const sel=$('fcTask');fcStart(S.fcMin||25,sel?sel.value:'');return}
   if((b=g('data-ygo'))){statTab='year';statYear=Math.min(ygMax(),new Date().getFullYear()+(b.dataset.ygo==='next'?1:0));render();const ed=document.querySelector('[data-ygedit]');if(ed&&ed.textContent.trim()==='세우기'){ed.click();const f=$('ygform');if(f)f.scrollIntoView({block:'center',behavior:rmoR()?'auto':'smooth'});const i=$('yg_done');if(i)i.focus({preventScroll:true})}return}
@@ -3954,7 +4023,7 @@ function syApply(m){const prev=S,keep={};for(const k of SY_SKIP)if(k in S)keep[k
 const syHold=()=>{const a=document.activeElement,on=id=>{const e=$(id);return !!(e&&e.classList.contains('on'))};return !!(diaryT||mandT||(a&&a.tagName==='TEXTAREA'&&a.value)||(on('rp')&&$('rp').dataset.kind!=='sy')||on('ob')||on('yay'))};
 const sySetB=o=>{if(!LS.set('pj:syB',o)){try{localStorage.removeItem('pj:syB')}catch(e){}}};
 const syLabel=()=>{if(!syOK())return;setSync(syErr?'맞추기 기다리는 중':'☁ 다른 기기와 맞춤')};
-function syOff(msg){delete S.sync;syDirty=true;syKeys=null;syCodeNow='';syErr='';try{localStorage.removeItem('pj:syB')}catch(e){}syStore();setSync('이 기기에 저장');if(msg)setTimeout(()=>notice('dup',msg),0);if($('rp').dataset.kind==='sy')syDraw()}
+function syOff(msg){delete S.sync;syDirty=true;syKeys=null;syCodeNow='';syErr='';try{localStorage.removeItem('pj:syB')}catch(e){}syStore();setSync('이 기기에 저장');if(msg)setTimeout(()=>notice('dup',msg),0);if($('rp').dataset.kind==='sy')syDraw();try{dkDraw()}catch(e){}}
 /* 한 번 맞추기: 서버 것을 받아 합치고, 이 기기에 바뀐 게 있으면 올린다 */
 async function syRun(){if(!syOK()||!syCan())return;if(syBusy){syAgain=true;return}syBusy=true;const k0=S.sync.k;
   try{const K=await syDerive(k0),g=await syPost('ig_sync_get',{p_id:K.id,p_rev:S.sync.rev||0});
@@ -3981,6 +4050,8 @@ async function syRun(){if(!syOK()||!syCan())return;if(syBusy){syAgain=true;retur
 /* 할 일을 고칠 때마다 조금 뒤에 올린다 */
 function syKick(){if(!syOK())return;syAuto=0;syDirty=true;clearTimeout(syT);syT=setTimeout(syRun,1200)}
 setInterval(()=>{if(syOK()&&!document.hidden&&navigator.onLine!==false)syRun()},6000);
+/* 넓은 화면 오른쪽 칸의 연결 표시: 첫 그리기 때는 이 코드가 아직 없었으니 한 번 더 그린다 */
+try{dkDraw()}catch(e){}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&syOK())syRun()});
 addEventListener('online',()=>{if(syOK())syRun()});
 /* 연결 코드: 8글자, 10분, 한 번만. 열쇠는 코드로 잠가서 맡긴다 */
@@ -4008,7 +4079,7 @@ async function syJoin(raw){const code=syNorm(raw);if(code.length!==8)throw new E
 async function syWipe(){if(!syOK())return;const K=await syDerive(S.sync.k);await syPost('ig_sync_del',{p_id:K.id});syOff()}
 const SY_MSG={net:'인터넷에 연결된 뒤 다시 해 주세요',nocode:'코드가 맞지 않거나 10분이 지났어요. 코드를 새로 만들어 주세요',badcode:'코드는 8글자예요. 다시 확인해 주세요',old:'다른 기기의 앱이 더 새 버전이에요. 이 기기도 업데이트해 주세요',bad:'내용을 읽지 못했어요. 코드를 새로 만들어 다시 해 주세요'};
 function syOpenUI(){$('skin').classList.remove('on');sySure='';syUiMsg='';syCodeNow='';syDraw();$('rp').classList.add('on');$('rp').dataset.kind='sy'}
-function syDraw(){const on=syOK(),can=syCan(),hm=syAt?new Date(syAt):null,when=hm?`${String(hm.getHours()).padStart(2,'0')}:${String(hm.getMinutes()).padStart(2,'0')}에 맞췄어요`:'맞추는 중이에요';
+function syDraw(){try{dkDraw()}catch(e){}const on=syOK(),can=syCan(),hm=syAt?new Date(syAt):null,when=hm?`${String(hm.getHours()).padStart(2,'0')}:${String(hm.getMinutes()).padStart(2,'0')}에 맞췄어요`:'맞추는 중이에요';
   const st=syErr==='old'?SY_MSG.old:syErr?'인터넷이 없어서 기다리는 중이에요. 연결되면 알아서 맞춰요':when;
   $('rpBox').innerHTML=`<div class="obb"><div class="obtop"><span class="step">💻 맞추기</span><button type="button" class="x" data-t3x="1" aria-label="닫기">${XI}</button></div><h4 class="j" id="rpT">컴퓨터·다른 기기와 맞추기</h4>
   <p class="tip">폰과 컴퓨터에서 같은 할 일을 써요. 로그인은 없어요. 내용은 이 기기에서 잠근 뒤에 올라가서 서버에서도 읽을 수 없어요.</p>
