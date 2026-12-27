@@ -79,6 +79,7 @@ li.ro .tx{cursor:default}button.box{position:relative}button.box::after{content:
 .pv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:1px 8px;color:var(--ink);white-space:nowrap}
 .match{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mlth{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink);margin-bottom:4px}.mltb{flex:none;min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 14px;font-size:13px}.mltl{display:grid;gap:4px;max-height:168px;overflow:auto}.mltl .pv>span:last-child{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mltl .pv{flex-wrap:nowrap}.mltl .pv .chip{flex:none}.mltl .pv.bad .chip{color:var(--mute)}
 .inrow{display:flex;gap:8px}
 .inrow input{flex:1;min-height:48px;border-radius:12px;background:var(--card);border:1px solid var(--line);padding:0 14px;font-size:16px}
 .inrow input:focus{border-color:var(--ink);outline:none}
@@ -1334,7 +1335,7 @@ html.dkon #lockclose{display:inline}
       <div id="notice"></div>
       <div id="pv"></div>
       <div class="crow catpick" id="catPick" role="group" aria-label="카테고리 고르기" hidden></div>
-      <form class="inrow" id="form" autocomplete="off"><input id="input" maxlength="80" placeholder="예: 내일 3시 치과" aria-label="할 일 적기"><button type="button" class="mic" id="mic" aria-label="말로 할 일 넣기" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="add j" type="submit">추가</button></form>
+      <form class="inrow" id="form" autocomplete="off"><input id="input" maxlength="1000" placeholder="예: 내일 3시 치과" aria-label="할 일 적기"><button type="button" class="mic" id="mic" aria-label="말로 할 일 넣기" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="add j" type="submit">추가</button></form>
       <div class="opt"><span class="small" data-noemo><svg class="micsvg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg> 누르고 "내일 3시 치과"처럼 말해도 돼요</span><button type="button" class="catbtn" id="catBtn" aria-expanded="false" aria-controls="catPick"><i></i>카테고리</button></div>
     </div>
   </main>
@@ -3296,13 +3297,45 @@ function catBtnDraw(cat){const b=$('catBtn');if(!b)return;const man=catSel&&catS
   b.setAttribute('aria-label',`카테고리: ${catSel==='none'?'분류 없음':man?man.name:c?'자동으로 '+c.name:'자동'} (눌러서 고르기)`);b.setAttribute('aria-expanded',String(!$('catPick').hidden))}
 function catPickDraw(){$('catPick').innerHTML=catChips(catSel||'auto','csel',[['auto','자동'],['none','없음']])+`<button type="button" class="cchip off" data-csel="edit">✎ 편집</button>`}
 function catReset(){catSel=null;$('catPick').hidden=true}
+/* ---------- 한꺼번에 넣기: 쉼표·줄바꿈·'그리고'로 적은 여러 일을 나눠 넣는다 ---------- */
+let bkOne=false,bkOneT='';/* true: 이번 입력은 나누지 않고 하나로(글 앞머리가 바뀌면 풀린다) */
+function bkSplit(v0,force){if(bkOne&&!force)return [v0];
+  const W='[월화수목금토일](?:요일)?',R=new RegExp('(^|[\\s,，、\u0001])('+W+')\\s*[,，、]\\s*(?='+W+'(?:\\s|[,，、]|$))','g');
+  /* '매주 월, 수, 금'의 쉼표와 '1,000'의 쉼표는 나누는 자리가 아니다 */
+  let s=String(v0||''),p;s=s.replace(/매주\s*(?:[월화수목금토일](?:요일)?\s*[,，、·]?\s*)+/g,m=>m.replace(/[,，、](?=\s*[월화수목금토일])/g,'\u0001')).replace(/\([^()]*\)/g,m=>m.replace(/[,，、;；]/g,'\u0001'));
+  for(let k=0;k<7&&p!==s;k++){p=s;s=s.replace(R,'$1$2\u0001')}
+  s=s.replace(/(\d),(?=\d)/g,'$1\u0001');
+  const a=s.split(/[\n;；,，、]|\s그리고\s/).map(x=>x.replace(/\u0001/g,',').replace(/^\s*(?:\d{1,2}[.)]|[-*•▪☐□✔✓])\s+/,'').trim()).filter(Boolean);
+  return a.length>1?a:[v0]}
+/** 나눈 조각마다 날짜·시간·반복을 읽는다. 날짜를 안 적은 조각은 바로 앞에 적힌 날짜를 따른다("내일 치과, 은행" → 둘 다 내일) */
+function bkParse(parts){let prev=null;return parts.map(raw=>{const ct=catTake(raw),v=ct.text;if(!v)return {raw,title:raw,err:'이름이 없어요'};
+  const rr=parseRep(v);
+  if(rr){const p=parseLine(rr.rest),title=(p.title||rr.rest).slice(0,60);return {raw,ct,title,rep:rr.rep,tm:rtTime(p),err:p.inv?'없는 날짜예요':p.relBad?'날짜로 적어 주세요':''}}
+  const p=pick(v),title=(p.title||v).slice(0,60);
+  if(p.hasDate)prev=p.nx?ymd(addD(pd(p.date),-p.nx)):p.date;else if(prev&&!p.inv)p.date=prev;
+  return {raw,ct,title,date:p.date,time:p.time,err:p.inv?'없는 날짜예요':p.relBad?'날짜로 적어 주세요':''}})}
+function bkPV(parts){const L=bkParse(parts),n=L.filter(x=>!x.err).length;
+  return `<div class="mlth"><b>${n<L.length?n+"개만 넣을 수 있어요":n+"개로 나눠 넣어요"}</b><button type="button" class="mltb" data-bk="one">하나로 넣기</button></div><div class="mltl">`+L.map(x=>`<div class="pv${x.err?' bad':''}">`+(x.err?`<span class="chip">${esc(x.err)}</span>`:x.rep?`<span class="chip">${esc(repLabel(x.rep))} 반복</span>${x.tm?`<span class="chip">${timeLabel(x.tm)}</span>`:''}`:`<span class="chip">${someday?'날짜 없음':dateLabel(x.date)}</span>${!someday&&x.time?`<span class="chip">${timeLabel(x.time)}</span>`:''}`)+`<span>${esc(x.title)}</span></div>`).join('')+'</div>'}
+function bkAdd(parts){const rest=parts.slice(40),L=bkParse(parts.slice(0,40)),rids=[],bad=[],gone=[];let dup=0,ids=[];
+  for(const x of L){if(x.err){bad.push(x.raw);continue}
+    if(x.rep){const rc=catFinal(x.title,x.ct.tag);const T0=S.todos;if(!addRoutine(x.title,x.tm,x.rep,rc)){dup++;continue}/* 반복으로 바뀌며 사라진 오늘 할 일은 되돌릴 때 다시 살린다 */for(const t of T0)if(!S.todos.includes(t)){if(ids.includes(t.id))ids=ids.filter(i=>i!==t.id);else gone.push(t)}rids.push(S.routines[S.routines.length-1].id);catFilterFix(rc);continue}
+    const later=someday,date=later?today():x.date;
+    if(S.todos.some(t=>!t.done&&norm(t.text)===norm(x.title)&&(later?t.later:!t.later&&t.date===date))){dup++;continue}
+    const cat=catFinal(x.title,x.ct.tag);S.todos.push({id:uid(),text:x.title,done:false,tint:'berry',pin:false,later,date,time:later?undefined:x.time,createdAt:Date.now(),...(cat?{cat}:{})});
+    const t=S.todos[S.todos.length-1];ordNew(t);catFilterFix(cat);ids.push(t.id)}
+  const n=ids.length+rids.length;
+  if(!n){notice('dup',bad.length?`넣지 못했어요 · ${bad[0]}`:'이미 다 있는 할 일이에요');return}
+  if(qOn)qClose();catReset();save();bkOne=false;$('input').value=bad.concat(rest).join(', ');if(mode==='stat')mode='list';render();
+  undoNotice(`${n}개 넣었어요${dup?` · 이미 있는 ${dup}개는 건너뛰었어요`:''}${bad.length?` · ${bad.length}개는 다시 적어 주세요`:''}${rest.length?` · 나머지 ${rest.length}개는 입력칸에 있어요`:''}`,()=>{S.todos=S.todos.filter(t=>!ids.includes(t.id)&&!(t.rid&&rids.includes(t.rid)&&!t.done));S.routines=S.routines.filter(r=>!rids.includes(r.id));for(const t of gone)if(!S.todos.some(x=>x.id===t.id))S.todos.push(t);save();render()});
+  unlockAudio();setTimeout(checkAlarms,400)}
 function composer(){
   const v0=$('input').value.trim(),ct=catTake(v0),v=ct.text,p=v?pick(v):null,cat=v?catFinal(p.title||v,ct.tag):null;
-  catBtnDraw(cat);
+  catBtnDraw(cat);if(!v0||bkOne&&v0.slice(0,3)!==bkOneT.slice(0,3))bkOne=false;
   /* 알림이 떠 있으면 미리보기는 숨기되, 붙잡아 둔 안내(noticeHold) 중에는 미리보기를 그 아래 줄에 함께 보인다 */
   if(!v||$('notice').innerHTML&&!(Date.now()<noticeHold)){$('pv').innerHTML='';return}
+  {const bk=bkSplit(v0);if(bk.length>1){$('pv').innerHTML=bkPV(bk);return}}
   const q=norm(p.title||v),ms=q?S.todos.filter(x=>!x.done&&norm(x.text).includes(q)).slice(0,2):[],cg=catGet(cat);
-  $('pv').innerHTML=`<div class="pv"><span class="chip">${someday?'날짜 없음':dateLabel(p.date)}</span>${!someday&&p.time?`<span class="chip">${timeLabel(p.time)}</span>`:''}${cg?`<span class="cchip cp-${cg.color}"><i></i>${esc(cg.name)}</span>`:''}<span>${esc(p.title||v)}</span></div>`+ms.map(x=>`<div class="match">비슷한 일: ${x.later?'언젠가':dateLabel(x.date)}${x.time?' '+timeLabel(x.time):''} · ${esc(x.text)}</div>`).join('');
+  $('pv').innerHTML=`<div class="pv"><span class="chip">${someday?'날짜 없음':dateLabel(p.date)}</span>${!someday&&p.time?`<span class="chip">${timeLabel(p.time)}</span>`:''}${cg?`<span class="cchip cp-${cg.color}"><i></i>${esc(cg.name)}</span>`:''}<span>${esc(p.title||v)}</span></div>`+ms.map(x=>`<div class="match">비슷한 일: ${x.later?'언젠가':dateLabel(x.date)}${x.time?' '+timeLabel(x.time):''} · ${esc(x.text)}</div>`).join('')+(bkOne&&bkSplit(v0,true).length>1?`<div class="mlth"><span>하나로 넣어요</span><button type="button" class="mltb" data-bk="many">나눠 넣기</button></div>`:'');
 }
 let undoFn=null;
 function undoNotice(text,fn){undoFn=fn;$('notice').innerHTML=`<div class="notice ok undo"><span>${esc(text)}</span><button type="button" id="undoBtn">되돌리기</button></div>`;$('pv').innerHTML='';clearTimeout(noticeT);noticeT=setTimeout(()=>{undoFn=null;$('notice').innerHTML='';composer()},10000);
@@ -3313,14 +3346,14 @@ function notice(kind,text){$('notice').innerHTML=`<div class="notice ${kind}">${
 function bump(){const m=$('mochi');m.classList.remove('bump');void m.getBoundingClientRect();m.classList.add('bump')}
 
 /* ---------- 동작 ---------- */
-$('form').addEventListener('submit',e=>{e.preventDefault();const v0=$('input').value.trim();if(!v0)return;const ct=catTake(v0),v=ct.text;if(!v){notice('dup','할 일 이름도 같이 적어 주세요');return}
+$('form').addEventListener('submit',e=>{e.preventDefault();const v0=$('input').value.trim();if(!v0)return;{const bk=bkSplit(v0);if(bk.length>1){bkAdd(bk);return}}const ct=catTake(v0),v=ct.text;if(!v){notice('dup','할 일 이름도 같이 적어 주세요');return}
   const rr=parseRep(v);
   const RELBAD='‘N시간 뒤’는 48시간(이틀)까지만 알아들어요 · “모레 3시”처럼 날짜로 적어 주세요';
   /* 반복 할 일: 밤 12시·자정·밤 1~4시는 그날 밤 끝(24:00~28:59)으로 저장 → 그 요일 목록에 '밤 12:00', 알림은 다음 날 0시 */
   if(rr){const p=parseLine(rr.rest),title=(p.title||rr.rest).slice(0,60),tm=rtTime(p);if(p.inv){notice('dup','없는 날짜예요 · 날짜를 다시 확인해 주세요');return}if(p.relBad){notice('dup',RELBAD);return}
     if(S.routines.some(r=>norm(r.text)===norm(title))){notice('dup',`이미 반복 할 일에 있어요 · ${title}`);return}
     {const rc=catFinal(title,ct.tag);addRoutine(title,tm,rr.rep,rc);catFilterFix(rc)}
-    catReset();save();$('input').value='';if(mode==='stat')mode='list';render();notice('ok',`${repLabel(rr.rep)} 반복으로 넣었어요 · ${title}${tm?' '+timeLabel(tm):''}${p.eod?' (다음 날 0시에 알려요)':''}${repToday(rr.rep,new Date())?'':' (오늘은 해당 없음)'}`);return}
+    catReset();save();bkOne=false;$('input').value='';if(mode==='stat')mode='list';render();notice('ok',`${repLabel(rr.rep)} 반복으로 넣었어요 · ${title}${tm?' '+timeLabel(tm):''}${p.eod?' (다음 날 0시에 알려요)':''}${repToday(rr.rep,new Date())?'':' (오늘은 해당 없음)'}`);return}
   const sel0=selDay,p=pick(v);if(p.inv){notice('dup','없는 날짜예요 · 날짜를 다시 확인해 주세요');return}if(p.relBad){notice('dup',RELBAD);return}const title=(p.title||v).slice(0,60),date=someday?today():p.date;
   /* 달력 날짜 화면에서 넣었는데 밤 12시처럼 다음 날로 넘어갔으면, 그 날짜로 화면을 옮겨 방금 넣은 일이 보이게 한다 */
   const calMoved=!someday&&mode==='cal'&&!p.hasDate&&p.nx&&date!==sel0;
@@ -3328,13 +3361,16 @@ $('form').addEventListener('submit',e=>{e.preventDefault();const v0=$('input').v
   const dup=S.todos.find(x=>!x.done&&norm(x.text)===norm(title)&&(someday?x.later:!x.later&&x.date===date));
   if(dup){flash=dup.id;if(mode==='stat')mode='list';render();notice('dup',`이미 있어요 · ${dup.later?'언젠가':dateLabel(dup.date)}${dup.time?' '+timeLabel(dup.time):''} ${dup.text}`);setTimeout(()=>{flash=null;render()},1500);return}
   const cat=catFinal(title,ct.tag);S.todos.push({id:uid(),text:title,done:false,tint:'berry',pin:false,later:someday,date,time:someday?undefined:p.time,createdAt:Date.now(),...(cat?{cat}:{})});ordNew(S.todos[S.todos.length-1]);catFilterFix(cat);
-  if(qOn)qClose();catReset();save();$('input').value='';render();
+  if(qOn)qClose();catReset();save();bkOne=false;$('input').value='';render();
   notice('ok',calMoved?`자정을 넘는 시각이라 ${dateLabel(date)} ${timeLabel(p.time)}로 넣었어요 · 그 날짜로 옮겼어요`:p.time&&!someday?`추가했어요 · ${dateLabel(date)} ${timeLabel(p.time)}에 알려요${NAT?'':' (앱을 켜 둔 동안)'}${date>today()?' · 오늘 목록 아래에 있어요':''}`:`추가했어요 · ${someday?'날짜 없이 보관 · 목록 아래 ‘언젠가 할 일’에 있어요':dateLabel(date)+(date>today()?' · 오늘 목록 아래에 있어요':'')}`);
   unlockAudio();setTimeout(checkAlarms,400);
 });
 /* noticeHold: 꼭 읽어야 하는 안내(받아쓰기 안내 등)는 글자를 쳐도 이 시각까지 지우지 않는다 */
 var noticeHold=0;/* var: composer가 먼저 불려도 안전하게 */
 $('input').addEventListener('input',()=>{if(Date.now()<noticeHold){composer();return}$('notice').innerHTML='';composer()});
+/* 여러 줄을 붙여 넣으면 줄마다 쉼표로 이어 한꺼번에 넣기로 보낸다(한 줄 입력칸은 줄바꿈을 버리므로) */
+$('input').addEventListener('paste',e=>{const c=e.clipboardData||window.clipboardData,v=c&&c.getData('text');if(!v||!/[\r\n]/.test(v))return;const a=v.split(/[\r\n]+/).map(x=>x.trim()).filter(Boolean);if(a.length<2)return;e.preventDefault();const inp=$('input');const room=1000-(inp.value.length-(inp.selectionEnd-inp.selectionStart));let t='',k=0;for(const x of a){const nx=t?t+', '+x:x;if(nx.length>room)break;t=nx;k++}if(!k){notice('dup','너무 길어서 붙여 넣지 못했어요');return}inp.setRangeText(t,inp.selectionStart,inp.selectionEnd,'end');$('notice').innerHTML='';composer();if(k<a.length)notice('dup',`너무 길어서 앞의 ${k}개만 붙였어요 · 넣은 뒤 나머지를 다시 붙여 주세요`)});
+$('pv').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b)return;bkOne=b.dataset.bk==='one';bkOneT=$('input').value.trim();composer();$('input').focus({preventScroll:true})});
 $('catBtn').addEventListener('click',()=>{const p=$('catPick');p.hidden=!p.hidden;if(!p.hidden){catPickDraw();const f=p.querySelector('.on');f&&f.focus({preventScroll:true})}composer()});
 $('catPick').addEventListener('click',e=>{const b=e.target.closest('[data-csel]');if(!b)return;const v=b.dataset.csel;
   if(v==='edit'){$('catPick').hidden=true;$('skbtn').click();skGo('cats');return}
@@ -3451,7 +3487,7 @@ setTimeout(mqStart,600);
   if(NM){let nOn=false,nT=null,nFin=false;
     const nStop=()=>{nOn=false;clearTimeout(nT);btn.classList.remove('on');btn.setAttribute('aria-pressed','false');inp.placeholder='예: 내일 3시 치과'};
     window.__itgMic={
-      text(t,fin){if(!nOn)return;if(fin)nFin=true;inp.value=String(t||'').replace(/[.。]$/,'').trim().slice(0,80);$('notice').innerHTML='';composer()},
+      text(t,fin){if(!nOn)return;if(fin)nFin=true;inp.value=String(t||'').replace(/[.。]$/,'').trim().slice(0,300);$('notice').innerHTML='';composer()},
       end(){const had=nOn;nStop();const v=inp.value.trim();if(had&&nFin&&v){bump();setTimeout(()=>{if(inp.value.trim()===v)$('form').requestSubmit()},700)}},
       err(c){const had=nOn;nStop();if(!had&&c!=='not-allowed')return;
         if(c==='aborted'||c==='interrupted')return;
