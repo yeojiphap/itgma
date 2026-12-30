@@ -1308,6 +1308,13 @@ html.dkon .dkR{width:240px;flex:none}
 .dkbtns{display:grid;gap:8px;margin-top:18px}
 .dkbtns button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:0 12px;text-align:left;cursor:pointer}
 .dkbtns button small{color:var(--mute);font-size:12px;white-space:nowrap}
+.it[draggable="true"]{cursor:grab}
+.it.dragging{opacity:.45}
+.dkL .cell.drop{outline:2px solid var(--acc);outline-offset:-2px;background:var(--soft)}
+.kbl{margin:0 0 12px;display:grid;gap:6px}
+.kbl div{display:flex;align-items:center;gap:12px}
+.kbl dt{flex:0 0 96px;font-size:13px;font-weight:700;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:5px 4px}
+.kbl dd{margin:0;font-size:14px}
 .dkbtns button:hover{border-color:var(--mute)}
 html.dkon .side{display:none}
 html.dkon .side.show{display:grid;position:fixed;inset:0;z-index:20;background:#0E0B12;width:auto;place-content:center;gap:12px;padding:14px 20px;overflow:auto}
@@ -1361,7 +1368,7 @@ html.dkon #lockclose{display:inline}
 <div class="spg" data-pg="guide" data-t="처음이라면 여기부터"><div class="gd">
 <p class="gdlead">천천히 하나씩 따라 해 보세요. 잘못 눌러도 고장 나지 않아요. 모르겠으면 맨 아래 10번을 보세요.</p>
 <section class="sc"><h5><b class="gdn">0</b>👆 먼저, 이렇게 눌러요</h5><p><b>누르기</b> · 손가락으로 톡 한 번 건드려요.</p><p><b>길게 누르기</b> · 손가락을 떼지 말고 1초쯤 꾹 누르고 있어요.</p><p><b>밀기</b> · 손가락을 댄 채 옆으로 쓱 밀어요.</p><p><b>위젯</b> · 앱을 열지 않아도 휴대폰 첫 화면에 할 일이 보이는 작은 창이에요.</p></section>
-<section class="sc"><h5><b class="gdn">1</b>✍️ 할 일 적기</h5><ol><li>오늘 화면 맨 아래, 흐린 글씨로 ‘예: 내일 3시 치과’라고 적힌 칸을 눌러요.</li><li>글자판이 나오면 할 일을 말하듯 적어요.</li><li>오른쪽 <b>추가</b> 버튼을 누르면 목록에 들어가요.</li></ol><p>날짜나 시간을 같이 적으면 그날, 그 시간으로 알아서 넣어 줘요. 아래 예시처럼요.</p><div class="gdex"><span>내일 3시 치과</span><span>매일 영양제</span><span>금요일 저녁 7시 모임</span></div><p><b>🎤 말로 넣기</b> · 칸 옆 마이크 버튼을 누르고 또박또박 말하면 글자로 바뀌어요. 처음 한 번은 ‘마이크를 써도 될까요?’라고 물어요. <b>허용</b>을 눌러 주세요.</p></section>
+<section class="sc"><h5><b class="gdn">1</b>✍️ 할 일 적기</h5><ol><li>오늘 화면 맨 아래, 흐린 글씨로 ‘예: 내일 3시 치과’라고 적힌 칸을 눌러요.</li><li>글자판이 나오면 할 일을 말하듯 적어요.</li><li>오른쪽 <b>추가</b> 버튼을 누르면 목록에 들어가요.</li></ol><p>날짜나 시간을 같이 적으면 그날, 그 시간으로 알아서 넣어 줘요. 아래 예시처럼요.</p><div class="gdex"><span>내일 3시 치과</span><span>매일 영양제</span><span>금요일 저녁 7시 모임</span></div><p><b>여러 개를 한 번에</b> · ‘내일 3시 치과, 장보기, 15일 회의’처럼 쉼표로 이어 적으면 나눠서 한꺼번에 넣어 줘요. 넣기 전에 어떻게 나뉘는지 칸 위에 미리 보여요.</p><p><b>🎤 말로 넣기</b> · 칸 옆 마이크 버튼을 누르고 또박또박 말하면 글자로 바뀌어요. 처음 한 번은 ‘마이크를 써도 될까요?’라고 물어요. <b>허용</b>을 눌러 주세요.</p></section>
 <section class="sc"><h5><b class="gdn">2</b>✅ 다 한 일은 체크</h5><ol><li>끝낸 일 왼쪽의 빈 칸을 눌러요.</li><li>휴대폰이 ‘톡’ 떨리고 칸에 ✓가 생겨요. 끝낸 일은 목록 맨 아래로 내려가요.</li><li>잘못 눌렀으면 그 ✓를 한 번 더 누르면 돌아와요.</li></ol><p>하나 끝낼 때마다 떡 🍡을 받아요. <b>방</b> 탭은 오늘 하루가 보이는 곳이라, 할 일을 끝낼수록 어질러진 물건이 정리되고 다 끝내면 반짝여요.</p><p class="note">떨림이 싫으면: 설정(오른쪽 위 톱니바퀴) › 체크할 때 진동을 꺼요.</p></section>
 <section class="sc"><h5><b class="gdn">3</b>🎁 선물상자 열기</h5><ol><li>화면 위쪽 ‘오늘 · 달력 · 방 · 기록’ 중 <b>방</b>을 눌러요.</li><li>‘캐릭터’ 칸에서 🎁 선물상자를 눌러요.</li><li>상자가 흔들리다가 ‘팡!’ 하고 터지면 새 친구가 나와요.</li></ol><p>함께한 지 5·10·15·21·30일…이 될 때마다 상자가 오고, 모은 떡으로도 살 수 있어요. 상자에서는 아직 못 만난 친구 중 한 마리가 같은 확률로 나와요.</p></section>
 <section class="sc"><h5><b class="gdn">4</b>✏️ 고치기 · 지우기 · 보내기</h5><ol><li>할 일 <b>글자</b>를 누르면 자세히 보기 창이 열려요. 메모나 작은 단계를 적을 수 있어요.</li><li>창 아래 <b>🗑 삭제</b>를 누르면 지워지고, <b>📤 공유</b>를 누르면 카톡이나 문자로 보낼 수 있어요.</li><li>다 봤으면 <b>닫기</b>를 눌러요.</li></ol><p>할 일을 왼쪽으로 <b>밀어도</b> 지우기 버튼이 나와요. 순서를 바꾸고 싶으면 할 일을 <b>길게 눌러</b> 들어 올린 뒤 위아래로 옮겨요.</p><p class="note">하나라도 끝내면 목록 아래 ‘📤 오늘 결과 공유’로 가족에게 자랑할 수 있어요.</p></section>
@@ -1924,7 +1931,7 @@ function ensureRoutines(){
 let saveWarn=false,natT=null;
 const natNow=()=>{clearTimeout(natT);natT=null;if(NAT)nat({t:'state',j:JSON.stringify(S)})},natState=()=>{if(!NAT)return;clearTimeout(natT);natT=setTimeout(natNow,250)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&natT)natNow()});
-function save(){updateLog();qstTick();natState();if(!LS.set('pj:state',S)&&!NAT&&!saveWarn){saveWarn=true;setTimeout(()=>notice('dup','이 기기에 저장하지 못했어요. 설정에서 백업을 내보내 주세요'),0)}syKick();if(!ref)return;clearTimeout(deb);deb=setTimeout(flush,700)}
+function save(){updateLog();qstTick();natState();if(!LS.set('pj:state',S)&&!NAT&&!saveWarn){saveWarn=true;setTimeout(()=>notice('dup','이 기기에 저장하지 못했어요. 설정에서 백업을 내보내 주세요'),0)}/* 첫 그리기 때는 맞추기 코드가 아직 준비되지 않았다. 그때는 건너뛴다(켜진 직후에 어차피 한 번 맞춘다) */try{syKick()}catch(e){}if(!ref)return;clearTimeout(deb);deb=setTimeout(flush,700)}
 async function flush(){deb=null;if(!ref)return;if(saving){again=true;return}saving=true;try{await ref.set(JSON.parse(JSON.stringify({...S,roomPhoto:undefined,roomItems:undefined,life:undefined,sync:undefined})));setSync('☁ 동기화됨')}catch(e){setSync('이 기기에 저장')}saving=false;if(again){again=false;flush()}}
 function setSync(t){$('sync').textContent=t;const e=$('sync2');if(e)e.textContent=t}
 
@@ -2990,7 +2997,7 @@ function item(t){
   if(t.arch)return `<li class="it done ro"><span class="box" aria-hidden="true">✓</span><div class="tx"><span>${cdot}${iconFor(t.text)?`<i class="ico" aria-hidden="true">${iconFor(t.text)}</i>`:''}${esc(t.text)}</span>${t.time?`<small>⏰ ${timeLabel(t.time)}</small>`:''}</div></li>`;
   const late=!t.done&&!t.later&&t.date===today()&&t.time&&t.time<=nowHM();
   const meta=[t.time&&!t.later?(late?'⏰ 시간 지남 · ':'⏰ ')+timeLabel(t.time):'',t.snooze&&t.snzD===t.date&&!t.done&&!t.later?`다시 알림 ${timeLabel(t.snooze)}`:'',t.moved?`${t.moved}번 미룸`:'',t.rid?'🔁 '+repLabel((S.routines.find(r=>r.id===t.rid)||{}).rep)+(t.n>1?(t.q?` · 하루 ${nQ(t.n*t.q)}${t.u||''} 목표`:` · 하루 ${t.n}번`)+(t.tms?' 알람':''):''):'',t.pin&&!t.done?'★ 맨 위':'',t.subs&&t.subs.length?`☑ ${t.subs.filter(x=>x.done).length}/${t.subs.length}`:'',t.note?'📝 메모':''].filter(Boolean).join(' · ');
-  return `<li class="it ${t.done?'done':''} ${late?'late':''} ${flash===t.id?'flash':''}"${t.done||t.later?'':` data-oid="${t.id}" data-pn="${t.pin?1:0}"`}>
+  return `<li class="it ${t.done?'done':''} ${late?'late':''} ${flash===t.id?'flash':''}"${t.done||t.later?'':` data-oid="${t.id}" data-pn="${t.pin?1:0}"`}${dkDragOK(t)?` draggable="true" data-drag="${t.id}"`:''}>
   <button type="button" class="box${t.n>1&&!t.done&&t.c?' part':''}" data-tog="${t.id}" role="checkbox" aria-checked="${t.done}" aria-label="${esc(t.text)}${t.n>1&&!t.done?` ${cntQ(t)}${t.q?'':'번'}, 누르면 한 번 더`:''}">${t.done?'✓':t.n>1&&t.c?t.c:''}</button>
   <div class="tx" data-dt="${t.id}"><span>${cdot}${iconFor(t.text)?`<i class="ico" aria-hidden="true">${iconFor(t.text)}</i>`:''}${esc(t.text)}${t.n>1&&!t.done?`<em class="cnt">${cntQ(t)}</em>`:''}</span>${t.n>1&&!t.done?`<i class="cbar" aria-hidden="true"><b style="width:${cntP(t)}%"></b></i>`:''}${meta?`<small>${meta}</small>`:''}</div>
   ${t.tint&&t.tint!=='berry'?`<span class="dot" style="background:${DOTS[t.tint]||DOTS.berry}"></span>`:''}
@@ -3073,6 +3080,7 @@ function render(){try{ensureEco();updateLog();qstTick()}catch(e){}
   {const pg=document.querySelector('.prog'),ringOn=mode==='list'&&!(qOn&&norm(q))&&sum.total;pg.classList.toggle('ronly',!!ringOn);pg.style.display=(mode==='room'||(mode==='stat'||mode==='ask')&&!(qOn&&norm(q))||!sum.total||ringOn&&$('ygchip').hidden)?'none':''}
   if(mode==='cal'&&calSub==='month')requestAnimationFrame(fitMonth);
   try{dkDraw()}catch(e){}
+  try{kbBack()}catch(e){}
 }
 /* ---------- 넓은 화면(웹 1200px 이상) 3칸 배치 ---------- */
 const dkMQ=!NAT&&window.matchMedia?matchMedia('(min-width:1200px)'):null;
@@ -3096,7 +3104,7 @@ function dkDraw(){const on=dkOn(),L=$('dkL'),R=$('dkR');if(!L||!R)return;
     <div><small>누적 완료</small><b class="j">${allD}<em>개</em></b></div>
   </div>
   <h4>최근 7일 달성률</h4><div class="chart">${bars}</div>
-  <div class="dkbtns"><button type="button" data-dk="stat">기록 자세히 보기<small>›</small></button><button type="button" data-dk="sync">폰과 맞추기<small>${dkSy()?'연결됨':'연결 안 됨'} ›</small></button><button type="button" data-dk="lock">폰 화면 미리보기<small>›</small></button></div>`;
+  <div class="dkbtns"><button type="button" data-dk="stat">기록 자세히 보기<small>›</small></button><button type="button" data-dk="sync">폰과 맞추기<small>${dkSy()?'연결됨':'연결 안 됨'} ›</small></button><button type="button" data-dk="lock">폰 화면 미리보기<small>›</small></button><button type="button" data-dk="keys">키보드 단축키<small>? ›</small></button>${dkInst?'<button type="button" data-dk="inst">컴퓨터에 앱처럼 설치<small>›</small></button>':''}</div>`;
 }
 if(dkMQ){const ch=()=>{$('side').classList.remove('show');try{dkDraw()}catch(e){}render()};dkMQ.addEventListener?dkMQ.addEventListener('change',ch):dkMQ.addListener(ch)}
 function dkGo(k){if(!/^\d{4}-\d\d-\d\d$/.test(k||''))return;qClose();selDay=k;const d=pd(k);calM=new Date(d.getFullYear(),d.getMonth(),1);mode=k===today()?'list':'cal';LS.set('pj:mode',mode);render();window.scrollTo({top:0,behavior:rmoR()?'auto':'smooth'})}
@@ -3107,11 +3115,64 @@ $('dkL').addEventListener('click',e=>{const g=a=>e.target.closest('['+a+']');let
   if((b=g('data-day'))){dkGo(b.dataset.day)}});
 $('dkR').addEventListener('click',e=>{const g=a=>e.target.closest('['+a+']');let b;
   if((b=g('data-goday'))){dkGo(b.dataset.goday);return}
-  if((b=g('data-dk'))){const k=b.dataset.dk;if(k==='stat'){qClose();mode='stat';LS.set('pj:mode',mode);render()}else if(k==='sync')syOpenUI();else if(k==='lock'){drawLock(summary());$('side').classList.add('show')}}});
+  if((b=g('data-dk'))){const k=b.dataset.dk;if(k==='stat'){qClose();mode='stat';LS.set('pj:mode',mode);render()}else if(k==='sync')syOpenUI();else if(k==='lock'){drawLock(summary());$('side').classList.add('show')}else if(k==='keys')kbHelp();else if(k==='inst'&&dkInst){const p=dkInst;dkInst=null;try{p.prompt()}catch(_){}try{dkDraw()}catch(_){}}}});
+/* ---------- 넓은 화면: 할 일을 왼쪽 달력의 날짜로 끌어다 놓아 옮긴다(마우스가 있을 때만, 반복·끝낸 일은 빼고) ---------- */
+const dkFine=!NAT&&window.matchMedia?matchMedia('(pointer:fine)'):null;
+function dkDragOK(t){return !!(t&&!t.rid&&!t.done&&dkFine&&dkFine.matches&&dkOn())}
+(()=>{let id='';const L=$('dkL'),V=$('view'),clr=()=>L.querySelectorAll('.cell.drop').forEach(x=>x.classList.remove('drop')),cell=e=>{const c=e.target&&e.target.closest?e.target.closest('.cell[data-day]'):null;return c&&c.dataset.day>=today()?c:null};
+  let tch=0;V.addEventListener('touchstart',()=>{tch=Date.now()},{passive:true});
+  /* 우리가 시작한 끌기만 정리한다(다른 끌기·터치 순서 바꾸기는 건드리지 않는다) */
+  const end=()=>{const was=id;if(!was)return '';id='';clr();window.__drag=false;V.querySelectorAll('.it.dragging').forEach(x=>x.classList.remove('dragging'));return was};
+  V.addEventListener('dragstart',e=>{const li=e.target&&e.target.closest?e.target.closest('.it[data-drag]'):null;if(!li||!dkOn()){id='';return}if(Date.now()-tch<1500){id='';e.preventDefault();return}id=li.dataset.drag;try{e.dataTransfer.setData('text/plain','It-G-Ma');e.dataTransfer.effectAllowed='move'}catch(_){}li.classList.add('dragging');window.__drag=Date.now()});
+  V.addEventListener('dragend',()=>{if(end())render()});
+  /* 다른 것을 끌기 시작하면 남아 있던 표시를 지운다 */
+  document.addEventListener('dragstart',e=>{if(id&&!(e.target&&e.target.closest&&e.target.closest('#view .it[data-drag]')))end()},true);
+  L.addEventListener('dragover',e=>{if(!id)return;const c=cell(e);if(!c){clr();return}e.preventDefault();try{e.dataTransfer.dropEffect='move'}catch(_){}if(!c.classList.contains('drop')){clr();c.classList.add('drop')}});
+  L.addEventListener('dragleave',e=>{if(!L.contains(e.relatedTarget))clr()});
+  L.addEventListener('drop',e=>{const c=cell(e),tid=end();if(!tid)return;e.preventDefault();const t=S.todos.find(x=>x.id===tid);
+    if(!c||!t||t.rid||t.done||!t.later&&t.date===c.dataset.day){render();return}
+    const k=c.dataset.day,was={later:t.later,date:t.date,time:t.time,al:S.alerted?S.alerted[t.id]:undefined};
+    t.later=false;t.date=k;if(S.alerted)delete S.alerted[t.id];save();render();
+    undoNotice(`${dateLabel(k)}로 옮겼어요 · ${t.text}`,()=>{const x=S.todos.find(y=>y.id===tid);if(!x)return;x.later=was.later;x.date=was.date;if(was.time===undefined)delete x.time;else x.time=was.time;if(was.al!==undefined&&S.alerted)S.alerted[tid]=was.al;save();render()});
+    setTimeout(checkAlarms,400)});
+})();
+/* ---------- 컴퓨터에 앱처럼 설치(지원하는 브라우저에서만 버튼이 보인다) ---------- */
+let dkInst=null;
+if(!NAT){try{const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l)}catch(e){}
+  addEventListener('beforeinstallprompt',e=>{if(!dkOn())return;e.preventDefault();dkInst=e;try{dkDraw()}catch(_){}});
+  addEventListener('appinstalled',()=>{dkInst=null;try{dkDraw()}catch(_){}notice('ok','설치했어요. 바탕화면이나 시작 메뉴에서 열 수 있어요')})}
 let qOn=false,q='',qM=null;
 function goDay(k){if(!/^\d{4}-\d\d-\d\d$/.test(k||''))return;qClose();mode='cal';LS.set('pj:mode',mode);selDay=k;const d=pd(k);calM=new Date(d.getFullYear(),d.getMonth(),1);calSub='day';LS.set('pj:calsub',calSub);render();window.scrollTo({top:0,behavior:'smooth'})}
 /* 카드처럼 생긴 div 버튼(role=button)은 키보드 Enter·스페이스로도 누를 수 있게 */
 document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&t&&t.getAttribute&&(t.getAttribute('role')==='button'&&t.tagName==='DIV'||t.tagName==='TR'&&t.dataset.goday)){e.preventDefault();t.click()}});
+/* ---------- 키보드 단축키(컴퓨터 웹): 글자를 적는 중이거나 창이 떠 있을 때는 듣지 않는다 ---------- */
+let kbOn=false,kbIx=-1,kbAt=0;
+const KB_KEYS=[['N 또는 /','할 일 적기'],['↑ ↓','할 일 사이를 오르내리기'],['스페이스','고른 할 일 체크'],['E','고른 할 일 자세히 보기'],['Delete','고른 할 일 지우기'],['← →','전날 · 다음날'],['T','오늘로'],['1 ~ 5','오늘 · 달력 · 방 · 기록 · 문의'],['Esc','적는 칸에서 나오기 · 창 닫기'],['?','이 안내 보기']];
+const kbBoxes=()=>[...$('view').querySelectorAll('.it .box[data-tog]')];
+const kbModal=()=>['alarm','rp','ob','yay','fc','skin'].some(id=>{const e=$(id);return !!(e&&e.classList.contains('on'))})||$('side').classList.contains('show');
+function kbHelp(){$('rpBox').innerHTML=`<div class="obb"><div class="obtop"><span class="step">⌨️ 단축키</span><button type="button" class="x" data-t3x="1" aria-label="닫기">${XI}</button></div><h4 class="j" id="rpT">키보드로 빠르게</h4><p class="tip">글자를 적는 칸 밖에서 눌러요.</p><dl class="kbl">${KB_KEYS.map(([k,n])=>`<div><dt>${k}</dt><dd>${n}</dd></div>`).join('')}</dl><p class="tip">할 일을 왼쪽 달력의 날짜로 끌어다 놓으면 그 날로 옮겨져요.</p></div><div class="obf"><button type="button" class="go" data-t3x="1">닫기</button></div>`;$('rp').classList.add('on');$('rp').dataset.kind='kb';const x=$('rpBox').querySelector('.go');if(x)x.focus({preventScroll:true})}
+/* 키보드로 체크·삭제한 뒤 다시 그려져도 같은 자리의 할 일에 초점을 둔다 */
+function kbBack(){if(!kbOn||kbIx<0||Date.now()-kbAt>1500)return;const a=document.activeElement;if(a&&a!==document.body)return;const bs=kbBoxes(),b=bs[Math.min(kbIx,bs.length-1)];if(b)b.focus({preventScroll:true});else kbIx=-1}
+if(!NAT){
+  document.addEventListener('mousedown',()=>{kbOn=false},true);document.addEventListener('touchstart',()=>{kbOn=false},{capture:true,passive:true});
+  document.addEventListener('focusin',e=>{const b=e.target&&e.target.closest&&e.target.closest('#view .it .box[data-tog]');kbIx=b?kbBoxes().indexOf(b):-1});
+  document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+    const a=document.activeElement,typing=!!a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable),rp=$('rp');
+    if(e.key==='Escape'){if(typing&&a.id==='input'){a.blur();e.preventDefault()}else if(rp.classList.contains('on')&&['kb','sy','dt'].includes(rp.dataset.kind)&&!typing){const x=$('rpBox').querySelector('.obtop .x');if(x){e.preventDefault();x.click()}}return}
+    if(typing)return;
+    if(kbModal()){/* 창 뒤에 남은 초점으로 가려진 할 일이 체크되지 않게 */if((e.key===' '||e.key==='Enter')&&a&&a.closest&&a.closest('#view'))e.preventDefault();return}
+    kbOn=true;if((e.key===' '||e.key==='Enter'||e.key==='Delete')&&a&&a.closest&&a.closest('#view .it .box[data-tog]'))kbAt=Date.now();
+    const k=e.key.length===1?e.key.toLowerCase():e.key,box=a&&a.closest?a.closest('#view .it .box[data-tog]'):null;
+    if(k==='n'||k==='ㅜ'||k==='/'){e.preventDefault();const wasQ=qOn;if(qOn)qClose();if(mode==='stat'||mode==='ask'||mode==='room'){mode='list';LS.set('pj:mode',mode);render()}else if(wasQ)render();const i=$('input');i.focus();i.scrollIntoView({block:'nearest'});return}
+    if(k==='?'){e.preventDefault();kbHelp();return}
+    if(k==='t'||k==='ㅅ'){e.preventDefault();dkGo(today());return}
+    if(/^[1-5]$/.test(k)){const b=$('tabs').querySelectorAll('[data-mode]')[+k-1];if(b){e.preventDefault();b.click()}return}
+    if(k==='ArrowLeft'||k==='ArrowRight'){if(mode!=='list'&&mode!=='cal'||qOn&&norm(q))return;const dv=k==='ArrowLeft'?-1:1;if(dkOn()){e.preventDefault();dkGo(ymd(addD(pd(mode==='cal'?selDay:today()),dv)))}else if(mode==='cal'&&calSub==='day'){const b=$('view').querySelector('[data-dm="'+dv+'"]');if(b){e.preventDefault();b.click()}}return}
+    if(k==='ArrowDown'||k==='ArrowUp'){const bs=kbBoxes();if(!bs.length)return;e.preventDefault();const i=bs.indexOf(box),b=bs[i<0?(k==='ArrowDown'?0:bs.length-1):Math.max(0,Math.min(bs.length-1,i+(k==='ArrowDown'?1:-1)))];b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'});return}
+    if(!box)return;const id=box.dataset.tog;
+    if(k==='e'||k==='ㄷ'){e.preventDefault();box.blur();dtOpen(id);return}
+    if(k==='Delete'){e.preventDefault();delTodo(id);return}});
+}
 function searchHTML(){const n=norm(q),hit=x=>norm(x.text).includes(n)||!!(x.note&&norm(x.note).includes(n));
   const live=S.todos.filter(hit),open=live.filter(x=>!x.done).sort((a,b)=>Number(!!a.later)-Number(!!b.later)||(a.date||'').localeCompare(b.date||'')||(a.time||'99').localeCompare(b.time||'99')),dn=live.filter(x=>x.done).sort((a,b)=>Number(!!a.later)-Number(!!b.later)||(b.date||'').localeCompare(a.date||''));
   const old=Object.keys(S.arch).sort().reverse().flatMap(k=>S.arch[k].map((a,i)=>({id:'arch'+k+i,text:a.x,time:a.t,done:true,arch:true,date:k}))).filter(x=>norm(x.text).includes(n)).slice(0,60);
@@ -3325,8 +3386,9 @@ function bkAdd(parts){const rest=parts.slice(40),L=bkParse(parts.slice(0,40)),ri
     const t=S.todos[S.todos.length-1];ordNew(t);catFilterFix(cat);ids.push(t.id)}
   const n=ids.length+rids.length;
   if(!n){notice('dup',bad.length?`넣지 못했어요 · ${bad[0]}`:'이미 다 있는 할 일이에요');return}
+  let jump='';{const ds=S.todos.filter(t=>ids.includes(t.id)&&!t.later).map(t=>t.date).sort();if(mode==='cal'&&ds.length&&!ds.includes(selDay)){selDay=ds[0];const dd=pd(selDay);calM=new Date(dd.getFullYear(),dd.getMonth(),1);jump=` · 화면을 ${dateLabel(selDay)}로 옮겼어요`}}
   if(qOn)qClose();catReset();save();bkOne=false;$('input').value=bad.concat(rest).join(', ');if(mode==='stat')mode='list';render();
-  undoNotice(`${n}개 넣었어요${dup?` · 이미 있는 ${dup}개는 건너뛰었어요`:''}${bad.length?` · ${bad.length}개는 다시 적어 주세요`:''}${rest.length?` · 나머지 ${rest.length}개는 입력칸에 있어요`:''}`,()=>{S.todos=S.todos.filter(t=>!ids.includes(t.id)&&!(t.rid&&rids.includes(t.rid)&&!t.done));S.routines=S.routines.filter(r=>!rids.includes(r.id));for(const t of gone)if(!S.todos.some(x=>x.id===t.id))S.todos.push(t);save();render()});
+  undoNotice(`${n}개 넣었어요${jump}${dup?` · 이미 있는 ${dup}개는 건너뛰었어요`:''}${bad.length?` · ${bad.length}개는 다시 적어 주세요`:''}${rest.length?` · 나머지 ${rest.length}개는 입력칸에 있어요`:''}`,()=>{S.todos=S.todos.filter(t=>!ids.includes(t.id)&&!(t.rid&&rids.includes(t.rid)&&!t.done));S.routines=S.routines.filter(r=>!rids.includes(r.id));for(const t of gone)if(!S.todos.some(x=>x.id===t.id))S.todos.push(t);save();render()});
   unlockAudio();setTimeout(checkAlarms,400)}
 function composer(){
   const v0=$('input').value.trim(),ct=catTake(v0),v=ct.text,p=v?pick(v):null,cat=v?catFinal(p.title||v,ct.tag):null;
@@ -4011,7 +4073,7 @@ const syOK=()=>!!(S.sync&&typeof S.sync==='object'&&typeof S.sync.k==='string'&&
 const syHex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const syB64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)},syUn64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const syU8=s=>new TextEncoder().encode(s);
-let syKeys=null,syT=0,syBusy=false,syAgain=false,syAuto=0,syDirty=true,syActing=false,syAt=0,syErr='',syCodeNow='',syUiMsg='',sySure='';
+let syKeys=null,syT=0,syBusy=false,syAgain=false,syAuto=0,syDirty=true,syActing=false,syAt=0,syErr='',syCodeNow='',syUiMsg='',sySure='',syHeld=false;
 async function syDerive(k){if(syKeys&&syKeys.k===k)return syKeys;
   const id=syHex(await crypto.subtle.digest('SHA-256',syU8('itgma-sync-id:'+k))),kb=await crypto.subtle.digest('SHA-256',syU8('itgma-sync-key:'+k));
   return syKeys={k,id,key:await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['encrypt','decrypt'])}}
@@ -4070,8 +4132,8 @@ async function syRun(){if(!syOK()||!syCan())return;if(syBusy){syAgain=true;retur
     if(g.data){const remote=await syUnseal(K.key,g.data);if(!syOK()||S.sync.k!==k0)return;
       const local=syPlain(),merged=syMerge(base||{},local,remote);
       /* 떡은 두 기기에서 번 만큼을 더한다 */
-      if(base){const x=base.coins,y=local.coins,z=remote.coins;if([x,y,z].every(Number.isFinite)&&x!==y&&x!==z&&y!==z)merged.coins=Math.max(0,y+z-x)}
-      if(!syEq(merged,local)){if(syHold())return;syApply(merged)}
+      if(base){const x=base.coins,y=local.coins,z=remote.coins;if([x,y,z].every(Number.isFinite)){/* 같은 할 일·같은 날 보너스를 두 기기에서 따로 받았으면 한 번만 센다 */const E=(o,k)=>syIsO(o[k])?o[k]:{},both=k=>Object.keys(E(local,k)).filter(i=>E(remote,k)[i]&&!E(base,k)[i]).length;merged.coins=Math.max(0,y+z-x-both('earned')-3*both('bonus'))}}
+      if(!syEq(merged,local)){if(syHold()){syHeld=true;return}syApply(merged)}
       S.sync.rev=g.rev;base=remote;sySetB(remote);syStore()}
     const local=syPlain();
     if(!base||!syEq(local,base)){if(syAuto<3){
@@ -4139,6 +4201,10 @@ function syClick(d,b){
     syAct(b,async()=>{await syWipe();return '서버에서 지우고 연결을 끊었어요'});return true}
   return false}
 if(syOK())setTimeout(syRun,900);
+/* 창이 열려 있거나 글을 적는 중이라 미뤄 둔 맞추기는, 창이 닫히거나 적기를 마치자마자 이어서 한다 */
+{const again=()=>{if(!syHeld||!syOK()||syHold())return;syHeld=false;clearTimeout(syT);syT=setTimeout(syRun,300)};
+  try{const mo=new MutationObserver(again);for(const id of ['rp','ob','yay']){const el=$(id);if(el)mo.observe(el,{attributes:true,attributeFilter:['class']})}}catch(e){}
+  document.addEventListener('focusout',()=>setTimeout(again,0))}
 
 /* ---------- 기기 간 동기화 ---------- */
 (async()=>{try{
