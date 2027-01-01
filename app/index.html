@@ -1324,6 +1324,27 @@ html.dkon .dkR{width:240px;flex:none}
 .it[draggable="true"]{cursor:grab}
 .it.dragging{opacity:.45}
 .dkL .cell.drop{outline:2px solid var(--acc);outline-offset:-2px;background:var(--soft)}
+/* 왼쪽 칸: 월 / 주 바꿔 보기 */
+.dkseg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;vertical-align:middle;margin-right:4px}
+.calhd .dkseg button{border:0;border-radius:0;min-width:40px;font-size:14px;background:var(--card);color:var(--mute)}
+.calhd .dkseg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.dkL .cal.full .cell .mr{font-size:11px;line-height:17px}
+/* 주 보기: 7일을 세로 칸으로 */
+.dkwk{flex:1 0 auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-height:320px}
+.dkwk .wkc{display:flex;flex-direction:column;gap:3px;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 4px;cursor:pointer;text-align:left}
+.dkwk .wkc:hover{border-color:var(--mute)}
+.dkwk .wkc.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.dkwk .wkc:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.dkwk .wkh{display:flex;flex-direction:column;align-items:center;gap:1px;padding-bottom:6px;margin-bottom:2px;border-bottom:1px solid var(--line)}
+.dkwk .wkh small{font-size:11.5px;color:var(--mute)}
+.dkwk .wkh b{font-size:17px;line-height:26px;min-width:26px;text-align:center;border-radius:13px}
+.dkwk .wkc.td .wkh b{background:var(--acc);color:#fff}
+.dkwk .wkc.sat:not(.hol) .wkh small:first-child{color:light-dark(#2F6BD0,#86B2FF)}.dkwk .wkc.sun .wkh small:first-child,.dkwk .wkc.hol .wkh small{color:var(--warn)}
+.dkwk .wkh .hn{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dkwk .ev{font-size:12px;line-height:20px;padding:0 4px 0 5px;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.dkwk .ev i{font-style:normal;opacity:.75}
+.dkwk .wke{font-size:11.5px;color:var(--mute);text-align:center;padding-top:6px}
+.dkwk .wkn{margin-top:auto;font-size:11px;color:var(--mute);text-align:center;padding-top:4px}
 .kbl{margin:0 0 12px;display:grid;gap:6px}
 .kbl div{display:flex;align-items:center;gap:12px}
 .kbl dt{flex:0 0 96px;font-size:13px;font-weight:700;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:5px 4px}
@@ -3098,15 +3119,27 @@ function render(){try{ensureEco();updateLog();qstTick()}catch(e){}
 /* ---------- 넓은 화면(웹 1200px 이상) 3칸 배치 ---------- */
 const dkMQ=!NAT&&window.matchMedia?matchMedia('(min-width:1200px)'):null;
 function dkOn(){return !!(dkMQ&&dkMQ.matches)}
+let dkV=LS.get('pj:dkv','month')==='week'?'week':'month',dkWA='',dkWS='',dkFit=false;
 /* 맞추기 코드는 이 뒤에서 정의된다. 첫 그리기 때는 아직 없을 수 있다 */
 function dkSy(){try{return syOK()}catch(e){return false}}
 function dkDraw(){const on=dkOn(),L=$('dkL'),R=$('dkR');if(!L||!R)return;
   document.documentElement.classList.toggle('dkon',on);
   if(!on){if(L.innerHTML)L.innerHTML='';if(R.innerHTML)R.innerHTML='';return}
   /* 왼쪽: 월 달력. 가운데가 '달력' 탭일 때만 고른 날을 표시하고, 아니면 오늘을 표시한다 */
-  const sv=selDay,sc=L.scrollTop;if(mode!=='cal')selDay=today();let h;try{h=monthHTML()}finally{selDay=sv}
-  const wk=(h.match(/data-weeks="(\d)"/)||[])[1]||6;
-  L.innerHTML=h.replace('id="mcal"','id="dkcal" style="grid-template-rows:auto repeat('+wk+',minmax(74px,1fr))"');L.scrollTop=sc;
+  const sv=selDay,sc=L.scrollTop,seg=`<span><span class="dkseg" role="group" aria-label="달력 보기"><button type="button" data-dkv="month" aria-pressed="${dkV!=='week'}">월</button><button type="button" data-dkv="week" aria-pressed="${dkV==='week'}">주</button></span>`;
+  if(mode!=='cal')selDay=today();let h;
+  try{if(dkV==='week')h=dkWeekHTML();
+    else{/* 칸 높이에 들어가는 만큼 보여 준다: 달력 높이를 주 수로 나눠 한 줄 19px로 센다 */
+      const g=$('dkcal'),wn=Math.ceil(((calM.getDay()-wkS()+7)%7+new Date(calM.getFullYear(),calM.getMonth()+1,0).getDate())/7),hd=g&&g.querySelector('.wd');
+      /* 달력이 쓸 수 있는 높이 = 왼쪽 칸 높이 - 달력 말고 다른 것들. 달력 자체 높이로 재면 창을 줄여도 안 줄어든다 */
+      const av=g?L.clientHeight-(L.scrollHeight-g.offsetHeight):0,rh=g?Math.max(74,(av-(hd?hd.offsetHeight:0)-wn*2)/wn):0;
+      /* 칸 하나 = 테두리·여백·날짜 27px + 한 줄 19px(글 17 + 사이 2) */
+      h=monthHTML(rh?Math.max(3,Math.min(8,Math.floor((rh-27)/19))):3);
+      const wk=(h.match(/data-weeks="(\d)"/)||[])[1]||6;
+      h=h.replace('id="mcal"','id="dkcal" style="grid-template-rows:auto repeat('+wk+',minmax(74px,1fr))"');
+      if(!g&&!dkFit){dkFit=true;setTimeout(()=>{dkFit=false;const a=document.activeElement,v=a&&L.contains(a)&&a.dataset?a.dataset.dkv:'';try{dkDraw()}catch(_){}if(v){const nb=L.querySelector('[data-dkv="'+v+'"]');if(nb)nb.focus({preventScroll:true})}},60)}}
+  }finally{selDay=sv}
+  L.innerHTML=h.replace('<span><button type="button" class="tdy" data-today="1">',seg+' <button type="button" class="tdy" data-today="1">');L.scrollTop=sc;
   /* 오른쪽: 기록 요약 */
   const t=today(),G=S.log||{},sum=summary(),keys=Object.keys(G).filter(k=>k<=t&&G[k].t>0),allD=keys.reduce((a,k)=>a+G[k].d,0);
   const bars=[...Array(7)].map((_,i)=>ymd(addD(pd(t),i-6))).map(k=>{const e=G[k],r=e&&e.t?e.d/e.t:0,d=pd(k);return `<div data-goday="${k}" role="button" tabindex="0" aria-label="${dateLabel(k)} ${e&&e.t?Math.round(r*100)+'%':'기록 없음'}, 그날 보기" title="${k} ${e?e.d+'/'+e.t:'기록 없음'}"><span>${e&&e.t?Math.round(r*100):''}</span><i class="${r?'':'zero'}" style="height:${Math.max(2,r*64)}px"></i><span class="${k===t?'td':''}">${d.getDate()}</span></div>`}).join('');
@@ -3122,6 +3155,18 @@ function dkDraw(){const on=dkOn(),L=$('dkL'),R=$('dkR');if(!L||!R)return;
   ${dkSyH()}<div class="dkbtns"><button type="button" data-dk="stat">기록 자세히 보기<small>›</small></button><button type="button" data-dk="lock">폰 화면 미리보기<small>›</small></button><button type="button" data-dk="keys">키보드 단축키<small>? ›</small></button>${dkInst?'<button type="button" data-dk="inst">컴퓨터에 앱처럼 설치<small>›</small></button>':''}</div>`;
   const ni=$('dkSyIn');if(ni){if(ov)ni.value=ov;if(of)ni.focus({preventScroll:true})}
 }
+/* 왼쪽 칸 보기: 'month' 또는 'week'. dkWA는 ‹ ›로 넘겨 본 주의 기준 날(비어 있으면 고른 날이 든 주) */
+function dkSetV(v){const nv=v==='week'?'week':'month';
+  /* 넘겨 보던 곳을 그대로 이어서 보여 준다: 주→월은 보던 주의 달, 월→주는 보던 달의 첫 주 */
+  if(nv!==dkV){const b=pd(mode==='cal'?selDay:today());
+    if(nv==='month'){if(dkWA){const d=pd(dkWA);calM=new Date(d.getFullYear(),d.getMonth(),1)}dkWA=''}
+    else{dkWA=calM.getFullYear()!==b.getFullYear()||calM.getMonth()!==b.getMonth()?ymd(calM):'';dkWS=ymd(b)}}
+  dkV=nv;LS.set('pj:dkv',dkV);try{dkDraw()}catch(_){}}
+function dkWeekHTML(){/* 넘겨 본 뒤에 고른 날이 바뀌었으면(어느 경로로든) 그 날의 주로 돌아간다 */if(dkWA&&dkWS!==selDay)dkWA='';const t=today(),a=pd(dkWA||selDay),ws=addD(a,-((a.getDay()-wkS()+7)%7)),we=addD(ws,6),CF=x=>!calCat||catOf(x)===calCat;
+  const ttl=`${ws.getFullYear()}년 ${ws.getMonth()+1}월 ${ws.getDate()}일 ~ ${we.getMonth()!==ws.getMonth()?(we.getMonth()+1)+'월 ':''}${we.getDate()}일`;
+  let cols='';for(let i=0;i<7;i++){const d=addD(ws,i),k=ymd(d),items=dayItems(k).filter(CF),wd=d.getDay(),hn=holOf(k),left=items.filter(x=>!x.done).length;
+    cols+=`<div class="cell wkc ${k===t?'td':''} ${k===selDay?'sel':''} ${wd===0?'sun':wd===6?'sat':''} ${hn?'hol':''}" data-day="${k}" role="button" tabindex="0"${k===selDay?' aria-current="date"':''} aria-label="${dateLabel(k)}${hn?' '+esc(hn):''} 할 일 ${items.length}개, 남은 일 ${left}개"><span class="wkh"><small>${WD[wd]}</small><b class="j">${d.getDate()}</b>${hn?`<small class="hn" aria-hidden="true">${esc(hn)}</small>`:''}</span>${items.map(x=>`<span class="ev ${catCls(x.cat)} ${x.done?'dn2':''}">${x.time?`<i>${tShow(x.time)} </i>`:''}${esc(x.text)}</span>`).join('')||'<span class="wke">비어 있음</span>'}${items.length?`<span class="wkn">${left?'남은 일 '+left+'개':'다 했어요'}</span>`:''}</div>`}
+  return `<div class="calhd"><button type="button" data-wm="-1" aria-label="이전 주">‹</button><b class="j">${ttl}</b><span><button type="button" class="tdy" data-today="1">오늘</button> <button type="button" data-wm="1" aria-label="다음 주">›</button></span></div>${calLegend()}<div class="dkwk" id="dkwk">${cols}</div>`}
 /* 오른쪽 칸의 연결 카드. 맞추기 코드가 아직 정의되기 전(첫 그리기)에는 비워 둔다 */
 let dkSyM='',dkSure='',dkBusy=false;
 function dkSyH(){try{if(!syCan())return '<div class="dksy"><b>📱 폰과 맞추기</b><p>이 브라우저에서는 맞추기를 쓸 수 없어요.</p></div>';
@@ -3137,12 +3182,20 @@ function dkSyNow(){if(!syOK())return;const p=$('dkSySt');if(p)p.textContent='맞
 /* 맞추기가 한 번 끝날 때마다 카드의 글자만 바꾼다(칸 전체를 다시 그리지 않는다) */
 function dkStat(){const p=$('dkSySt');if(p)p.textContent=syStat()}
 if(dkMQ){const ch=()=>{$('side').classList.remove('show');try{dkDraw()}catch(e){}render()};dkMQ.addEventListener?dkMQ.addEventListener('change',ch):dkMQ.addListener(ch)}
-function dkGo(k){if(!/^\d{4}-\d\d-\d\d$/.test(k||''))return;qClose();selDay=k;const d=pd(k);calM=new Date(d.getFullYear(),d.getMonth(),1);mode=k===today()?'list':'cal';LS.set('pj:mode',mode);render();window.scrollTo({top:0,behavior:rmoR()?'auto':'smooth'})}
+function dkGo(k){if(!/^\d{4}-\d\d-\d\d$/.test(k||''))return;qClose();dkWA='';selDay=k;const d=pd(k);calM=new Date(d.getFullYear(),d.getMonth(),1);mode=k===today()?'list':'cal';LS.set('pj:mode',mode);render();window.scrollTo({top:0,behavior:rmoR()?'auto':'smooth'})}
 $('dkL').addEventListener('click',e=>{const g=a=>e.target.closest('['+a+']');let b;
   if((b=g('data-ccal'))){const v=b.dataset.ccal;calCat=calCat===v?null:v;render();return}
   if((b=g('data-cm'))){const v=b.dataset.cm;calM=new Date(calM.getFullYear(),calM.getMonth()+ +v,1);render();const nb=$('dkL').querySelector('[data-cm="'+v+'"]');if(nb)nb.focus({preventScroll:true});return}
-  if(g('data-today')){dkGo(today());return}
-  if((b=g('data-day'))){dkGo(b.dataset.day)}});
+  if((b=g('data-dkv'))){const v=b.dataset.dkv;dkSetV(v);const nb=$('dkL').querySelector('[data-dkv="'+v+'"]');if(nb)nb.focus({preventScroll:true});return}
+  if((b=g('data-wm'))){const v=b.dataset.wm;dkWS=mode==='cal'?selDay:today();dkWA=ymd(addD(pd(dkWA||(mode==='cal'?selDay:today())),7*+v));try{dkDraw()}catch(_){}const nb=$('dkL').querySelector('[data-wm="'+v+'"]');if(nb)nb.focus({preventScroll:true});return}
+  if(g('data-today')){dkWA='';dkGo(today());return}
+  if((b=g('data-day'))){if(e.detail>1)return;/* 두 번 누르기의 둘째 클릭: 달력이 다시 그려져 다른 날이 눌릴 수 있다 */dkGo(b.dataset.day)}});
+/* 주 보기의 날짜 칸은 버튼이 아니라서 Enter·스페이스를 직접 받는다 */
+$('dkL').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const c=e.target&&e.target.classList&&e.target.classList.contains('wkc')?e.target:null;if(!c)return;e.preventDefault();const k=c.dataset.day;dkWA='';dkGo(k);const n=$('dkL').querySelector('.wkc[data-day="'+k+'"]');if(n)n.focus({preventScroll:true})});
+/* 날짜를 두 번 누르면 그 날로 가서 바로 적는다 */
+$('dkL').addEventListener('dblclick',e=>{const c=e.target&&e.target.closest?e.target.closest('[data-day]'):null;if(!c)return;if(mode!=='list'&&mode!=='cal')return;const i=$('input');if(i){i.focus();try{i.scrollIntoView({block:'nearest'})}catch(_){}}});
+/* 창 크기가 바뀌면 칸에 들어가는 개수를 다시 센다 */
+let dkRz=0;window.addEventListener('resize',()=>{if(!dkOn())return;clearTimeout(dkRz);dkRz=setTimeout(()=>{try{dkDraw()}catch(_){}},150)});
 $('dkR').addEventListener('click',e=>{const g=a=>e.target.closest('['+a+']');let b;
   if((b=g('data-goday'))){dkGo(b.dataset.goday);return}
   if((b=g('data-dk'))){const k=b.dataset.dk;if(k==='stat'){qClose();mode='stat';LS.set('pj:mode',mode);render()}else if(k==='sync')syOpenUI();else if(k==='syjoin')dkSyJoin(b);else if(k==='synow')dkSyNow();else if(k==='lock'){drawLock(summary());$('side').classList.add('show')}else if(k==='keys')kbHelp();else if(k==='inst'&&dkInst){const p=dkInst;dkInst=null;try{p.prompt()}catch(_){}try{dkDraw()}catch(_){}}}});
@@ -3179,10 +3232,10 @@ function goDay(k){if(!/^\d{4}-\d\d-\d\d$/.test(k||''))return;qClose();mode='cal'
 document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&t&&t.getAttribute&&(t.getAttribute('role')==='button'&&t.tagName==='DIV'||t.tagName==='TR'&&t.dataset.goday)){e.preventDefault();t.click()}});
 /* ---------- 키보드 단축키(컴퓨터 웹): 글자를 적는 중이거나 창이 떠 있을 때는 듣지 않는다 ---------- */
 let kbOn=false,kbIx=-1,kbAt=0;
-const KB_KEYS=[['N 또는 /','할 일 적기'],['↑ ↓','할 일 사이를 오르내리기'],['스페이스','고른 할 일 체크'],['E','고른 할 일 자세히 보기'],['Delete','고른 할 일 지우기'],['← →','전날 · 다음날'],['T','오늘로'],['1 ~ 5','오늘 · 달력 · 방 · 기록 · 문의'],['Esc','적는 칸에서 나오기 · 창 닫기'],['?','이 안내 보기']];
+const KB_KEYS=[['N 또는 /','할 일 적기'],['↑ ↓','할 일 사이를 오르내리기'],['스페이스','고른 할 일 체크'],['E','고른 할 일 자세히 보기'],['Delete','고른 할 일 지우기'],['← →','전날 · 다음날'],['T','오늘로'],['W','왼쪽 달력을 월 · 주로 바꾸기'],['1 ~ 5','오늘 · 달력 · 방 · 기록 · 문의'],['Esc','적는 칸에서 나오기 · 창 닫기'],['?','이 안내 보기']];
 const kbBoxes=()=>[...$('view').querySelectorAll('.it .box[data-tog]')];
 const kbModal=()=>['alarm','rp','ob','yay','fc','skin'].some(id=>{const e=$(id);return !!(e&&e.classList.contains('on'))})||$('side').classList.contains('show');
-function kbHelp(){$('rpBox').innerHTML=`<div class="obb"><div class="obtop"><span class="step">⌨️ 단축키</span><button type="button" class="x" data-t3x="1" aria-label="닫기">${XI}</button></div><h4 class="j" id="rpT">키보드로 빠르게</h4><p class="tip">글자를 적는 칸 밖에서 눌러요.</p><dl class="kbl">${KB_KEYS.map(([k,n])=>`<div><dt>${k}</dt><dd>${n}</dd></div>`).join('')}</dl><p class="tip">할 일을 왼쪽 달력의 날짜로 끌어다 놓으면 그 날로 옮겨져요.</p></div><div class="obf"><button type="button" class="go" data-t3x="1">닫기</button></div>`;$('rp').classList.add('on');$('rp').dataset.kind='kb';const x=$('rpBox').querySelector('.go');if(x)x.focus({preventScroll:true})}
+function kbHelp(){$('rpBox').innerHTML=`<div class="obb"><div class="obtop"><span class="step">⌨️ 단축키</span><button type="button" class="x" data-t3x="1" aria-label="닫기">${XI}</button></div><h4 class="j" id="rpT">키보드로 빠르게</h4><p class="tip">글자를 적는 칸 밖에서 눌러요.</p><dl class="kbl">${KB_KEYS.map(([k,n])=>`<div><dt>${k}</dt><dd>${n}</dd></div>`).join('')}</dl><p class="tip">할 일을 왼쪽 달력의 날짜로 끌어다 놓으면 그 날로 옮겨져요. 날짜를 두 번 누르면 그 날에 바로 적을 수 있어요.</p></div><div class="obf"><button type="button" class="go" data-t3x="1">닫기</button></div>`;$('rp').classList.add('on');$('rp').dataset.kind='kb';const x=$('rpBox').querySelector('.go');if(x)x.focus({preventScroll:true})}
 /* 키보드로 체크·삭제한 뒤 다시 그려져도 같은 자리의 할 일에 초점을 둔다 */
 function kbBack(){if(!kbOn||kbIx<0||Date.now()-kbAt>1500)return;const a=document.activeElement;if(a&&a!==document.body)return;const bs=kbBoxes(),b=bs[Math.min(kbIx,bs.length-1)];if(b)b.focus({preventScroll:true});else kbIx=-1}
 if(!NAT){
@@ -3197,7 +3250,8 @@ if(!NAT){
     const k=e.key.length===1?e.key.toLowerCase():e.key,box=a&&a.closest?a.closest('#view .it .box[data-tog]'):null;
     if(k==='n'||k==='ㅜ'||k==='/'){e.preventDefault();const wasQ=qOn;if(qOn)qClose();if(mode==='stat'||mode==='ask'||mode==='room'){mode='list';LS.set('pj:mode',mode);render()}else if(wasQ)render();const i=$('input');i.focus();i.scrollIntoView({block:'nearest'});return}
     if(k==='?'){e.preventDefault();kbHelp();return}
-    if(k==='t'||k==='ㅅ'){e.preventDefault();dkGo(today());return}
+    if(k==='t'||k==='ㅅ'){e.preventDefault();dkWA='';dkGo(today());return}
+    if((k==='w'||k==='ㅈ')&&dkOn()){e.preventDefault();dkSetV(dkV==='week'?'month':'week');return}
     if(/^[1-5]$/.test(k)){const b=$('tabs').querySelectorAll('[data-mode]')[+k-1];if(b){e.preventDefault();b.click()}return}
     if(k==='ArrowLeft'||k==='ArrowRight'){if(mode!=='list'&&mode!=='cal'||qOn&&norm(q))return;const dv=k==='ArrowLeft'?-1:1;if(dkOn()){e.preventDefault();dkGo(ymd(addD(pd(mode==='cal'?selDay:today()),dv)))}else if(mode==='cal'&&calSub==='day'){const b=$('view').querySelector('[data-dm="'+dv+'"]');if(b){e.preventDefault();b.click()}}return}
     if(k==='ArrowDown'||k==='ArrowUp'){const bs=kbBoxes();if(!bs.length)return;e.preventDefault();const i=bs.indexOf(box),b=bs[i<0?(k==='ArrowDown'?0:bs.length-1):Math.max(0,Math.min(bs.length-1,i+(k==='ArrowDown'?1:-1)))];b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'});return}
@@ -3292,10 +3346,10 @@ const holC=()=>{const h=S.me&&S.me.hol;return h==='none'||(typeof h==='string'&&
 let holK='',holM=new Map();
 /** 그 날의 공휴일 이름(없으면 ''). 고른 나라가 바뀔 때만 표를 다시 푼다 */
 function holOf(k){const c=holC();if(c!==holK){holK=c;holM=new Map();if(c!=='none')for(const x of HOLS[c][1].split('|')){const key=`${x.slice(0,4)}-${x.slice(4,6)}-${x.slice(6,8)}`,n=x.slice(8);holM.set(key,holM.has(key)?holM.get(key)+' · '+n:n)}}return holM.get(k)||''}
-function monthHTML(){
+function monthHTML(mx=3){
   const y=calM.getFullYear(),mo=calM.getMonth(),start=addD(calM,-((calM.getDay()-wkS()+7)%7)),t=today(),CF=x=>!calCat||catOf(x)===calCat;
   const weeks=Math.ceil(((calM.getDay()-wkS()+7)%7+new Date(y,mo+1,0).getDate())/7);let cells='';
-  for(let i=0;i<weeks*7;i++){const d=addD(start,i),k=ymd(d),items=dayItems(k).filter(CF),sh=items.slice(0,3),more=items.length-sh.length,wd=d.getDay(),hn=holOf(k);
+  for(let i=0;i<weeks*7;i++){const d=addD(start,i),k=ymd(d),items=dayItems(k).filter(CF),sh=mx>3&&items.length>mx?items.slice(0,mx-1):items.slice(0,mx),more=items.length-sh.length,wd=d.getDay(),hn=holOf(k);
     cells+=`<button type="button" class="cell ${hasMem(k)?'hm':''} ${d.getMonth()!==mo?'out':''} ${k===t?'td':''} ${k===selDay?'sel':''} ${wd===0?'sun':wd===6?'sat':''} ${hn?'hol':''}" data-day="${k}" aria-label="${dateLabel(k)}${hn?' '+esc(hn):''} 할 일 ${items.length}개"><span class="dh"><span class="dn">${d.getDate()}</span>${hn?`<small class="hn" aria-hidden="true">${esc(hn)}</small>`:''}</span>${(()=>{const m=S.days&&S.days[k];return m&&m.ph[0]?`<img class="cth" src="${esc(phSrc(m.ph[0]))}" alt="" loading="lazy">`:m&&m.ppl.length?'<i class="cpp">👥</i>':''})()}${sh.map(x=>`<span class="ev ${catCls(x.cat)} ${x.done?'dn2':''}">${x.time?`<i>${tShow(x.time)} </i>`:''}${esc(x.text)}</span>`).join('')}${more>0?`<span class="mr">+${more}</span>`:''}</button>`}
   return `<div class="calhd"><button type="button" data-cm="-1" aria-label="이전 달">‹</button><b class="j">${y}년 ${mo+1}월</b><span><button type="button" class="tdy" data-today="1">오늘</button> <button type="button" data-cm="1" aria-label="다음 달">›</button></span></div>${calLegend()}
   <div class="cal full" id="mcal" data-weeks="${weeks}">${[...WD.slice(wkS()),...WD.slice(0,wkS())].map(w=>`<span class="wd ${w==='일'?'sun':w==='토'?'sat':''}">${w}</span>`).join('')}${cells}</div>`;
