@@ -1345,6 +1345,46 @@ html.dkon .dkR{width:240px;flex:none}
 .dkwk .ev i{font-style:normal;opacity:.75}
 .dkwk .wke{font-size:11.5px;color:var(--mute);text-align:center;padding-top:6px}
 .dkwk .wkn{margin-top:auto;font-size:11px;color:var(--mute);text-align:center;padding-top:4px}
+/* 시간표형 주간 보기 */
+.dkwk.tg{flex:none;min-height:0;grid-template-columns:26px repeat(7,minmax(0,1fr));gap:2px;position:relative}
+.dkwk.tg .tgg{position:relative}.dkwk.tg .tgg span,.dkwk.tg .tgg small{position:absolute;right:3px;transform:translateY(-50%);font-size:10px;line-height:12px;color:var(--mute);white-space:nowrap}
+.dkwk.tg .wkc{gap:0;padding:6px 2px 4px}
+.dkwk.tg .wkh{height:66px;box-sizing:border-box;flex:none;overflow:hidden;margin-bottom:0}
+.dkwk .wkh .wks{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dkwk.tg .tga{height:var(--ah);flex:none;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;padding-top:2px;overflow:hidden}
+.dkwk.tg .tga .ev{display:block;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;line-height:20px;padding:0 3px}
+.dkwk.tg .tga small{font-size:10.5px;line-height:20px;color:var(--mute);text-align:center}
+.dkwk.tg .tgb{position:relative;flex:none;height:calc(var(--rh)*var(--hn));background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--rh));border-bottom:1px solid var(--line)}
+.dkwk.tg .tgb .ev{position:absolute;display:block;box-sizing:border-box;margin:0;font-size:11px;line-height:13px;padding:1px 2px 0 4px;white-space:normal;overflow:hidden;overflow-wrap:anywhere;border-radius:5px;outline:1px solid var(--card)}
+.dkwk.tg .ev.gh{opacity:.6;background:transparent;box-shadow:none;outline:1px dashed var(--mute);outline-offset:-1px}
+.dkwk.tg .tgb .tgm{text-align:center;padding:1px 0 0;background:var(--soft);color:var(--mute)}
+.dkwk.tg .tgnow{position:absolute;left:0;right:0;height:2px;margin-top:-1px;background:var(--warn);border-radius:1px;pointer-events:none;z-index:1}
+/* 이번 주 습관 */
+.dkwk.tg .ev[draggable="true"]{cursor:grab}
+.dkwk.tg .ev.dragging{opacity:.35}
+.dkwk.tg .tgdrop{position:absolute;left:1px;right:1px;z-index:3;box-sizing:border-box;border:1.5px dashed var(--acc);border-radius:6px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--ink);font-style:normal;font-size:10.5px;line-height:1.2;padding:2px 4px;overflow:hidden;white-space:nowrap;pointer-events:none}
+.dkR h4 small.glc{font-weight:400;color:var(--mute);margin-left:4px}
+.dkgl{margin-top:8px}
+.dkgl .glp{display:block;height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:6px}
+.dkgl .glp i{display:block;height:100%;border-radius:3px;background:var(--acc)}
+.dkgl .glr{display:flex;align-items:center;gap:2px}
+.dkgl .glt{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:32px;border:0;background:none;color:var(--ink);font:inherit;font-size:13px;text-align:left;padding:2px 0;cursor:pointer}
+.dkgl .glt i{flex:none;box-sizing:border-box;width:16px;height:16px;border-radius:5px;border:1.5px solid var(--mute)}
+.dkgl .glt span{min-width:0;overflow-wrap:anywhere;line-height:1.35}
+.dkgl .glr.dn .glt i{border-color:var(--acc);background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.dkgl .glr.dn .glt span{color:var(--mute);text-decoration:line-through}
+.dkgl .glx{flex:none;width:28px;height:28px;border:0;border-radius:8px;background:none;color:var(--mute);font-size:16px;line-height:1;cursor:pointer;opacity:0}
+.dkgl .glr:hover .glx,.dkgl .glx:focus-visible{opacity:1}
+@media (hover:none){.dkgl .glx{opacity:.7;width:36px;height:36px}}
+.dkgl .gla{display:flex;gap:6px;margin-top:6px}
+.dkgl .gla input{flex:1;min-width:0;box-sizing:border-box;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px;padding:0 10px}
+.dkgl .gla button{flex:none;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;padding:0 10px;cursor:pointer}
+.dkhb{margin-top:8px}.dkhb .hbr{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,16px);align-items:center;gap:2px;font-size:12.5px;line-height:24px}
+.dkhb .hbr>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:4px}
+.dkhb .hbr i{justify-self:center;box-sizing:border-box;width:13px;height:13px;border-radius:50%}
+.dkhb .hbr i.on{background:var(--acc)}.dkhb .hbr i.due{border:1.5px solid var(--line)}.dkhb .hbr i.due.td{border-color:var(--acc)}.dkhb .hbr i.off{width:3px;height:3px;background:var(--line)}
+.dkhb .hbh{line-height:16px}.dkhb .hbh small{font-size:10.5px;color:var(--mute);text-align:center}.dkhb .hbh small.td{color:var(--acc);font-weight:700}
+.dkhb .hbm{margin:2px 0 0;font-size:11.5px;color:var(--mute)}
 .kbl{margin:0 0 12px;display:grid;gap:6px}
 .kbl div{display:flex;align-items:center;gap:12px}
 .kbl dt{flex:0 0 96px;font-size:13px;font-weight:700;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:5px 4px}
@@ -1655,6 +1695,7 @@ const safeId=v=>typeof v==='string'&&/^[\w-]{1,40}$/.test(v)?v:uid(),isD=v=>type
 /** 가져온 백업 정리: 모양이 틀린 항목은 버리고, 화면에 그대로 들어가는 id·날짜·시간은 형식을 강제한다 */
 function cleanS(st){const s=normS(JSON.parse(JSON.stringify(st))),ok=x=>x&&typeof x==='object'&&!Array.isArray(x)&&typeof x.text==='string'&&x.text.trim();
   s.routines=s.routines.filter(ok).map(x=>({...x,id:safeId(x.id),text:x.text.slice(0,200),time:isT(x.time)?x.time:undefined,cat:isC(x.cat)?x.cat:undefined}));
+  if(Array.isArray(s.goals))s.goals=s.goals.filter(ok).slice(0,60).map(x=>({id:safeId(x.id),text:x.text.trim().slice(0,60),done:!!x.done,y:Math.floor(+x.y)||0}));else delete s.goals;
   s.todos=s.todos.filter(ok).map(x=>{const o={...x,id:safeId(x.id),text:x.text.slice(0,200),done:!!x.done,later:!!x.later,pin:!!x.pin,date:isD(x.date)?x.date:today(),time:isT(x.time)?x.time:undefined,moved:+x.moved||undefined,fromDate:isD(x.fromDate)?x.fromDate:undefined,fromTime:isT(x.fromTime)?x.fromTime:undefined,snooze:isT(x.snooze)?x.snooze:undefined,snzD:isD(x.snzD)?x.snzD:undefined,rid:typeof x.rid==='string'&&/^[\w-]{1,40}$/.test(x.rid)?x.rid:undefined,cat:isC(x.cat)?x.cat:undefined,rc:typeof x.rc==='string'&&/^r[0-9a-z]{1,12}$/.test(x.rc)?x.rc:undefined,n:RN(x.n),c:undefined};if(o.n&&!o.done){const c=Math.floor(+x.c)||0;if(c>0)o.c=Math.min(o.n-1,c)}
     if(Array.isArray(x.subs))o.subs=x.subs.filter(ok).map(y=>({id:safeId(y.id),text:y.text.slice(0,200),done:!!y.done}));else delete o.subs;if(typeof o.note!=='string')delete o.note;return o});
   for(const k of Object.keys(s.arch)){const v=s.arch[k];if(!isD(k)||!Array.isArray(v))delete s.arch[k];else s.arch[k]=v.filter(a=>a&&typeof a.x==='string').map(a=>({x:a.x.slice(0,200),...(isT(a.t)?{t:a.t}:{}),...(a.r?{r:1}:{}),...(isC(a.c)?{c:a.c}:{})}))}
@@ -3144,7 +3185,7 @@ function dkDraw(){const on=dkOn(),L=$('dkL'),R=$('dkR');if(!L||!R)return;
   const t=today(),G=S.log||{},sum=summary(),keys=Object.keys(G).filter(k=>k<=t&&G[k].t>0),allD=keys.reduce((a,k)=>a+G[k].d,0);
   const bars=[...Array(7)].map((_,i)=>ymd(addD(pd(t),i-6))).map(k=>{const e=G[k],r=e&&e.t?e.d/e.t:0,d=pd(k);return `<div data-goday="${k}" role="button" tabindex="0" aria-label="${dateLabel(k)} ${e&&e.t?Math.round(r*100)+'%':'기록 없음'}, 그날 보기" title="${k} ${e?e.d+'/'+e.t:'기록 없음'}"><span>${e&&e.t?Math.round(r*100):''}</span><i class="${r?'':'zero'}" style="height:${Math.max(2,r*64)}px"></i><span class="${k===t?'td':''}">${d.getDate()}</span></div>`}).join('');
   /* 다시 그려도 적던 연결 코드는 그대로 둔다 */
-  const oi=$('dkSyIn'),ov=oi?oi.value:'',of=!!oi&&document.activeElement===oi;
+  const oi=$('dkSyIn'),ov=oi?oi.value:'',of=!!oi&&document.activeElement===oi,gi=$('dkGlIn'),gv=gi?gi.value:'',gf=!!gi&&document.activeElement===gi;
   R.innerHTML=`<h3 class="j">기록</h3><div class="kpi">
     <div><small>오늘</small><b class="j">${sum.done}<em>/ ${sum.total}</em></b></div>
     <div><small>연속</small><b class="j">${streakDays()}<em>일</em></b></div>
@@ -3152,8 +3193,9 @@ function dkDraw(){const on=dkOn(),L=$('dkL'),R=$('dkR');if(!L||!R)return;
     <div><small>누적 완료</small><b class="j">${allD}<em>개</em></b></div>
   </div>
   <h4>최근 7일 달성률</h4><div class="chart">${bars}</div>
-  ${dkSyH()}<div class="dkbtns"><button type="button" data-dk="stat">기록 자세히 보기<small>›</small></button><button type="button" data-dk="lock">폰 화면 미리보기<small>›</small></button><button type="button" data-dk="keys">키보드 단축키<small>? ›</small></button>${dkInst?'<button type="button" data-dk="inst">컴퓨터에 앱처럼 설치<small>›</small></button>':''}</div>`;
+  ${dkHabH()}${dkGoalH()}${dkSyH()}<div class="dkbtns"><button type="button" data-dk="stat">기록 자세히 보기<small>›</small></button><button type="button" data-dk="lock">폰 화면 미리보기<small>›</small></button><button type="button" data-dk="keys">키보드 단축키<small>? ›</small></button>${dkInst?'<button type="button" data-dk="inst">컴퓨터에 앱처럼 설치<small>›</small></button>':''}</div>`;
   const ni=$('dkSyIn');if(ni){if(ov)ni.value=ov;if(of)ni.focus({preventScroll:true})}
+  const ng=$('dkGlIn');if(ng){if(gv)ng.value=gv;if(gf)ng.focus({preventScroll:true})}
 }
 /* 왼쪽 칸 보기: 'month' 또는 'week'. dkWA는 ‹ ›로 넘겨 본 주의 기준 날(비어 있으면 고른 날이 든 주) */
 function dkSetV(v){const nv=v==='week'?'week':'month';
@@ -3162,11 +3204,49 @@ function dkSetV(v){const nv=v==='week'?'week':'month';
     if(nv==='month'){if(dkWA){const d=pd(dkWA);calM=new Date(d.getFullYear(),d.getMonth(),1)}dkWA=''}
     else{dkWA=calM.getFullYear()!==b.getFullYear()||calM.getMonth()!==b.getMonth()?ymd(calM):'';dkWS=ymd(b)}}
   dkV=nv;LS.set('pj:dkv',dkV);try{dkDraw()}catch(_){}}
-function dkWeekHTML(){/* 넘겨 본 뒤에 고른 날이 바뀌었으면(어느 경로로든) 그 날의 주로 돌아간다 */if(dkWA&&dkWS!==selDay)dkWA='';const t=today(),a=pd(dkWA||selDay),ws=addD(a,-((a.getDay()-wkS()+7)%7)),we=addD(ws,6),CF=x=>!calCat||catOf(x)===calCat;
+function dkWeekHTML(){/* 넘겨 본 뒤에 고른 날이 바뀌었으면(어느 경로로든) 그 날의 주로 돌아간다 */if(dkWA&&dkWS!==selDay)dkWA='';
+  const t=today(),a=pd(dkWA||selDay),ws=addD(a,-((a.getDay()-wkS()+7)%7)),we=addD(ws,6),CF=x=>!calCat||catOf(x)===calCat,TM=/^\d\d:\d\d$/;
   const ttl=`${ws.getFullYear()}년 ${ws.getMonth()+1}월 ${ws.getDate()}일 ~ ${we.getMonth()!==ws.getMonth()?(we.getMonth()+1)+'월 ':''}${we.getDate()}일`;
-  let cols='';for(let i=0;i<7;i++){const d=addD(ws,i),k=ymd(d),items=dayItems(k).filter(CF),wd=d.getDay(),hn=holOf(k),left=items.filter(x=>!x.done).length;
-    cols+=`<div class="cell wkc ${k===t?'td':''} ${k===selDay?'sel':''} ${wd===0?'sun':wd===6?'sat':''} ${hn?'hol':''}" data-day="${k}" role="button" tabindex="0"${k===selDay?' aria-current="date"':''} aria-label="${dateLabel(k)}${hn?' '+esc(hn):''} 할 일 ${items.length}개, 남은 일 ${left}개"><span class="wkh"><small>${WD[wd]}</small><b class="j">${d.getDate()}</b>${hn?`<small class="hn" aria-hidden="true">${esc(hn)}</small>`:''}</span>${items.map(x=>`<span class="ev ${catCls(x.cat)} ${x.done?'dn2':''}">${x.time?`<i>${tShow(x.time)} </i>`:''}${esc(x.text)}</span>`).join('')||'<span class="wke">비어 있음</span>'}${items.length?`<span class="wkn">${left?'남은 일 '+left+'개':'다 했어요'}</span>`:''}</div>`}
-  return `<div class="calhd"><button type="button" data-wm="-1" aria-label="이전 주">‹</button><b class="j">${ttl}</b><span><button type="button" class="tdy" data-today="1">오늘</button> <button type="button" data-wm="1" aria-label="다음 주">›</button></span></div>${calLegend()}<div class="dkwk" id="dkwk">${cols}</div>`}
+  /* 시간표: 시간이 있는 일은 시간 칸에, 없는 일은 맨 위 '시간 없음' 줄에. 앞으로 올 날에는 반복 할 일을 흐리게 미리 보여 준다 */
+  const days=[];let h0=7,h1=22,mxA=0;
+  for(let i=0;i<7;i++){const d=addD(ws,i),k=ymd(d);let items=dayItems(k).filter(CF);
+    if(k>t)items=items.concat((S.routines||[]).filter(r=>repToday(r.rep,d)&&(!r.since||r.since<=k)&&!S.todos.some(x=>x.rid===r.id&&x.date===k)).map(r=>({text:r.text,time:r.time,cat:r.cat,gh:true})).filter(CF));
+    /* 시간표에 놓을 수 있는 시각(밤 5시 59분까지)만 시간 칸에, 나머지는 '종일' 줄에 */
+    const OKT=x=>TM.test(x.time||'')&&+x.time.slice(0,2)<30&&+x.time.slice(3)<60;
+    let tm=items.filter(OKT).map(x=>({x,m:+x.time.slice(0,2)*60+ +x.time.slice(3)})).sort((p,q)=>p.m-q.m);const al=items.filter(x=>!OKT(x));
+    tm.forEach(e=>{const h=Math.floor(e.m/60),he=Math.ceil((e.m+60)/60);if(h<h0)h0=h;if(he>h1)h1=he});if(al.length>mxA)mxA=al.length;
+    /* 시간이 겹치는 일은 옆으로 나눠 놓는다(한 일은 1시간으로 본다). 빈 줄에 먼저 넣고, 네 줄이 넘으면 넷째 줄에 '+n'으로 묶는다 */
+    let cl=[],end=-1;const out=[],fl=()=>{if(!cl.length)return;const ce=[];cl.forEach(e=>{let c=ce.findIndex(v=>v<=e.m);if(c<0)c=ce.length;ce[c]=e.m+60;e.c=c});
+      const n=ce.length;if(n>4){const ov=cl.filter(e=>e.c>=3);cl.filter(e=>e.c<3).forEach(e=>{e.n=4;out.push(e)});out.push({m:ov[0].m,e2:Math.max(...ov.map(e=>e.m))+60,c:3,n:4,more:ov.length,ttl:ov.map(e=>tShow(e.x.time)+' '+e.x.text).join(', ')})}
+      else cl.forEach(e=>{e.n=n;out.push(e)});cl=[]};
+    tm.forEach(e=>{if(e.m>=end)fl();cl.push(e);end=Math.max(end,e.m+60)});fl();tm=out;
+    days.push({d,k,items,tm,al})}
+  let dgOK=false;try{dgOK=!!(dkFine&&dkFine.matches)}catch(_){}
+  const aN=Math.max(dgOK?1:0,Math.min(mxA,3)),ah=aN*22,hn=h1-h0,L=$('dkL'),rh=Math.max(26,Math.min(48,Math.floor(((L?L.clientHeight:700)-44-48-44-73-ah-12)/hn)));
+  const DG=x=>{try{return !!x.id&&!x.gh&&!x.tms&&dkDragOK(x)}catch(_){return false}};
+  const ev=(x,st,tx)=>`<span class="ev ${catCls(x.cat)} ${x.done?'dn2':''} ${x.gh?'gh':''}"${DG(x)?` draggable="true" data-ev="${esc(x.id)}"`:''}${st?` style="${st}"`:''} title="${x.time&&TM.test(x.time)?tShow(x.time)+' ':''}${esc(x.text)}${x.gh?' (반복 예정)':''}">${tx||''}${esc(x.text)}</span>`;
+  let gut='';for(let h=h0;h<=h1;h++)gut+=`<span style="top:${73+ah+(h-h0)*rh}px">${h>=24?h-24:h}</span>`;
+  const nw=new Date(),nm=nw.getHours()*60+nw.getMinutes();
+  let cols=`<div class="tgg" aria-hidden="true">${ah?`<small style="top:${73+ah/2}px">종일</small>`:''}${gut}</div>`;
+  for(const D of days){const {d,k,items,tm,al}=D,wd=d.getDay(),hol=holOf(k),left=items.filter(x=>!x.done&&!x.gh).length,real=items.filter(x=>!x.gh).length;
+    const sh=al.length>aN?al.slice(0,aN-1):al;
+    cols+=`<div class="cell wkc ${k===t?'td':''} ${k===selDay?'sel':''} ${wd===0?'sun':wd===6?'sat':''} ${hol?'hol':''}" data-day="${k}" role="button" tabindex="0"${k===selDay?' aria-current="date"':''} aria-label="${dateLabel(k)}${hol?' '+esc(hol):''} 할 일 ${real}개, 남은 일 ${left}개"><span class="wkh"><small>${WD[wd]}</small><b class="j">${d.getDate()}</b>${hol?`<small class="hn" aria-hidden="true">${esc(hol)}</small>`:real?`<small class="wks" aria-hidden="true">${left?left+'개 남음':'다 했어요'}</small>`:''}</span><span class="tga">${sh.map(x=>ev(x)).join('')}${al.length>sh.length?`<small>+${al.length-sh.length}</small>`:''}</span><span class="tgb">${k===t&&nm>=h0*60&&nm<=h1*60?`<i class="tgnow" id="dknow" style="top:${Math.round((nm-h0*60)/60*rh)}px"></i>`:''}${tm.map(e=>e.more?`<span class="ev tgm" style="top:${Math.round((e.m-h0*60)/60*rh)+1}px;height:${Math.round((e.e2-e.m)/60*rh)-2}px;left:75%;width:25%" title="${esc(e.ttl)}">+${e.more}</span>`:ev(e.x,`top:${Math.round((e.m-h0*60)/60*rh)+1}px;height:${rh-2}px;left:${(100/e.n*e.c).toFixed(2)}%;width:${(100/e.n).toFixed(2)}%`,e.n<3?`<i>${tShow(e.x.time)} </i>`:'')).join('')}</span></div>`}
+  return `<div class="calhd"><button type="button" data-wm="-1" aria-label="이전 주">‹</button><b class="j">${ttl}</b><span><button type="button" class="tdy" data-today="1">오늘</button> <button type="button" data-wm="1" aria-label="다음 주">›</button></span></div>${calLegend()}<div class="dkwk tg" id="dkwk" data-h0="${h0}" data-h1="${h1}" data-rh="${rh}" style="--rh:${rh}px;--hn:${hn};--ah:${ah}px">${cols}</div>`}
+/* 현재 시각 선은 1분마다 자리만 옮긴다 */
+setInterval(()=>{try{const n=$('dknow'),w=$('dkwk');if(!n||!w)return;const d=new Date(),h0=+w.dataset.h0,rh=+w.dataset.rh,tb=n.parentNode,y=Math.round((d.getHours()*60+d.getMinutes()-h0*60)/60*rh);n.style.top=y+'px';n.style.display=y<0||y>tb.offsetHeight?'none':''}catch(_){}},60000);
+/* 오른쪽 칸: 이번 주 습관. 반복 할 일마다 요일별로 한 날은 채우고, 하는 날은 테두리만 둔다 */
+function dkHabH(){try{const rs=S.routines||[];if(!rs.length)return '';const t=today(),a=pd(t),ws=addD(a,-((a.getDay()-wkS()+7)%7)),ks=[...Array(7)].map((_,i)=>ymd(addD(ws,i)));
+  const row=r=>{let dn=0,du=0;const dots=ks.map(k=>{const due=repToday(r.rep,pd(k))&&(!r.since||r.since<=k),on=S.todos.some(x=>x.rid===r.id&&x.date===k&&x.done)||k<t&&(S.arch&&S.arch[k]||[]).some(z=>z&&z.r&&norm(String(z.x||''))===norm(r.text));if(on)dn++;if(due||on)du++;return `<i class="${on?'on':due?'due':'off'} ${k===t?'td':''}"></i>`}).join('');
+    return `<div class="hbr" role="img" aria-label="${esc(r.text)} ${repLabel(r.rep)}, 이번 주 ${du}번 중 ${dn}번 함" title="${esc(r.text)} · ${repLabel(r.rep)} · 이번 주 ${dn}/${du}"><span>${esc(r.text)}</span>${dots}</div>`};
+  return `<h4>이번 주 습관</h4><div class="dkhb"><div class="hbr hbh" aria-hidden="true"><span></span>${ks.map(k=>`<small class="${k===t?'td':''}">${WD[pd(k).getDay()]}</small>`).join('')}</div>${rs.slice(0,6).map(row).join('')}${rs.length>6?`<p class="hbm">외 ${rs.length-6}개</p>`:''}</div>`}catch(e){return ''}}
+/* 오른쪽 칸: 올해 꼭 할 일(S.goals). 한 해에 10개까지 적고 체크한다. 달성률로 세우는 'N년 목표'(S.ygoal)와는 다른 것 */
+function dkGoalH(){try{const y=pd(today()).getFullYear(),gs=(Array.isArray(S.goals)?S.goals:[]).filter(g=>g&&g.y===y),dn=gs.filter(g=>g.done).length;
+  return `<h4>올해 꼭 할 일${gs.length?` <small class="glc">${dn} / ${gs.length}</small>`:''}</h4><div class="dkgl">${gs.length?`<i class="glp" aria-hidden="true"><i style="width:${Math.round(dn/gs.length*100)}%"></i></i>`:''}${gs.map(g=>`<div class="glr ${g.done?'dn':''}"><button type="button" class="glt" data-gl="t" data-id="${esc(g.id)}" role="checkbox" aria-checked="${!!g.done}"><i aria-hidden="true"></i><span>${esc(g.text)}</span></button><button type="button" class="glx" data-gl="x" data-id="${esc(g.id)}" aria-label="${esc(g.text)} 지우기">×</button></div>`).join('')}${gs.length<10?`<div class="gla"><input id="dkGlIn" maxlength="60" autocomplete="off" enterkeyhint="done" aria-label="올해 꼭 할 일 적기" placeholder="${gs.length?'더 적기':'올해 꼭 하고 싶은 일'}"><button type="button" data-gl="a">더하기</button></div>`:'<p class="hbm">10개까지 적을 수 있어요</p>'}</div>`}catch(e){return ''}}
+function dkGoal(a,id){const y=pd(today()).getFullYear(),R=$('dkR'),fo=q=>{const n=[...R.querySelectorAll(q)].find(x=>!id||x.dataset.id===id);if(n)n.focus({preventScroll:true})};if(!Array.isArray(S.goals))S.goals=[];
+  if(a==='a'){const i=$('dkGlIn'),v=i?i.value.trim().slice(0,60):'';if(!v){if(i)i.focus();return}if(S.goals.filter(g=>g.y===y).length>=10)return;S.goals.push({id:uid(),text:v,done:false,y});i.value='';save();dkDraw();if($('dkGlIn')){id='';fo('#dkGlIn')}else{id=S.goals[S.goals.length-1].id;fo('[data-gl="t"]')}return}
+  const ix=S.goals.findIndex(g=>g.id===id);if(ix<0)return;const g=S.goals[ix];
+  if(a==='t'){g.done=!g.done;save();dkDraw();fo('[data-gl="t"]')}
+  else if(a==='x'){S.goals.splice(ix,1);save();dkDraw();id='';fo('#dkGlIn');undoNotice(`지웠어요 · ${g.text}`,()=>{if(!Array.isArray(S.goals))S.goals=[];if(S.goals.some(x=>x.id===g.id))return;S.goals.splice(Math.min(ix,S.goals.length),0,g);save();try{dkDraw()}catch(_){}})}}
 /* 오른쪽 칸의 연결 카드. 맞추기 코드가 아직 정의되기 전(첫 그리기)에는 비워 둔다 */
 let dkSyM='',dkSure='',dkBusy=false;
 function dkSyH(){try{if(!syCan())return '<div class="dksy"><b>📱 폰과 맞추기</b><p>이 브라우저에서는 맞추기를 쓸 수 없어요.</p></div>';
@@ -3193,32 +3273,48 @@ $('dkL').addEventListener('click',e=>{const g=a=>e.target.closest('['+a+']');let
 /* 주 보기의 날짜 칸은 버튼이 아니라서 Enter·스페이스를 직접 받는다 */
 $('dkL').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const c=e.target&&e.target.classList&&e.target.classList.contains('wkc')?e.target:null;if(!c)return;e.preventDefault();const k=c.dataset.day;dkWA='';dkGo(k);const n=$('dkL').querySelector('.wkc[data-day="'+k+'"]');if(n)n.focus({preventScroll:true})});
 /* 날짜를 두 번 누르면 그 날로 가서 바로 적는다 */
-$('dkL').addEventListener('dblclick',e=>{const c=e.target&&e.target.closest?e.target.closest('[data-day]'):null;if(!c)return;if(mode!=='list'&&mode!=='cal')return;const i=$('input');if(i){i.focus();try{i.scrollIntoView({block:'nearest'})}catch(_){}}});
+$('dkL').addEventListener('dblclick',e=>{const c=e.target&&e.target.closest?e.target.closest('[data-day]'):null;if(!c)return;if(mode!=='list'&&mode!=='cal')return;const i=$('input');if(i){/* 시간표의 시간 칸을 두 번 누르면 그 시간을 미리 적어 준다 */
+    const tb=e.target.closest('.tgb'),w=$('dkwk');if(tb&&w&&(!i.value||/^(오전 \d+|낮 12|오후 \d+)시 $/.test(i.value))){const h=+w.dataset.h0+Math.floor((e.clientY-tb.getBoundingClientRect().top)/(+w.dataset.rh||30));i.value=h>=5&&h<24?(h<12?'오전 '+h:h===12?'낮 12':'오후 '+(h-12))+'시 ':'';i.dispatchEvent(new Event('input',{bubbles:true}))}
+    i.focus();try{i.setSelectionRange(i.value.length,i.value.length);i.scrollIntoView({block:'nearest'})}catch(_){}}});
 /* 창 크기가 바뀌면 칸에 들어가는 개수를 다시 센다 */
 let dkRz=0;window.addEventListener('resize',()=>{if(!dkOn())return;clearTimeout(dkRz);dkRz=setTimeout(()=>{try{dkDraw()}catch(_){}},150)});
 $('dkR').addEventListener('click',e=>{const g=a=>e.target.closest('['+a+']');let b;
   if((b=g('data-goday'))){dkGo(b.dataset.goday);return}
+  if((b=g('data-gl'))){dkGoal(b.dataset.gl,b.dataset.id||'');return}
   if((b=g('data-dk'))){const k=b.dataset.dk;if(k==='stat'){qClose();mode='stat';LS.set('pj:mode',mode);render()}else if(k==='sync')syOpenUI();else if(k==='syjoin')dkSyJoin(b);else if(k==='synow')dkSyNow();else if(k==='lock'){drawLock(summary());$('side').classList.add('show')}else if(k==='keys')kbHelp();else if(k==='inst'&&dkInst){const p=dkInst;dkInst=null;try{p.prompt()}catch(_){}try{dkDraw()}catch(_){}}}});
-$('dkR').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='dkSyIn'&&!e.isComposing){e.preventDefault();const b=$('dkR').querySelector('[data-dk="syjoin"]');if(b)dkSyJoin(b)}});
+$('dkR').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='dkGlIn'&&!e.isComposing){e.preventDefault();dkGoal('a','');return}if(e.key==='Enter'&&e.target&&e.target.id==='dkSyIn'&&!e.isComposing){e.preventDefault();const b=$('dkR').querySelector('[data-dk="syjoin"]');if(b)dkSyJoin(b)}});
 $('dkR').addEventListener('input',e=>{if(e.target&&e.target.id==='dkSyIn'&&!dkBusy&&(dkSure||dkSyM)){dkSure='';dkSyM='';const b=$('dkR').querySelector('[data-dk="syjoin"]'),m=$('dkSyMsg');if(b)b.textContent='연결하기';if(m)m.textContent=''}});
 /* ---------- 넓은 화면: 할 일을 왼쪽 달력의 날짜로 끌어다 놓아 옮긴다(마우스가 있을 때만, 반복·끝낸 일은 빼고) ---------- */
 const dkFine=!NAT&&window.matchMedia?matchMedia('(pointer:fine)'):null;
 function dkDragOK(t){return !!(t&&!t.rid&&!t.done&&dkFine&&dkFine.matches&&dkOn())}
-(()=>{let id='';const L=$('dkL'),V=$('view'),clr=()=>L.querySelectorAll('.cell.drop').forEach(x=>x.classList.remove('drop')),cell=e=>{const c=e.target&&e.target.closest?e.target.closest('.cell[data-day]'):null;return c&&c.dataset.day>=today()?c:null};
-  let tch=0;V.addEventListener('touchstart',()=>{tch=Date.now()},{passive:true});
+(()=>{let id='',wk=false,oy=0;const L=$('dkL'),V=$('view'),clr=()=>{L.querySelectorAll('.cell.drop').forEach(x=>x.classList.remove('drop'));const m=$('dkdrop');if(m)m.remove()},
+  /* 시간표 위에서 놓을 자리의 시각(30분 단위). 시간표 범위를 벗어나지 않게 하고, 밤 12시 뒤(반복 할 일만 쓰는 시각)에는 놓지 않는다 */
+  slot=(tb,e)=>{const w=$('dkwk'),h0=+w.dataset.h0,h1=+w.dataset.h1,rh=+w.dataset.rh||30;let m=h0*60+Math.round((e.clientY-oy-tb.getBoundingClientRect().top)/rh*2)*30;m=Math.max(h0*60,Math.min(Math.min(h1*60,1440)-30,m));return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')},cell=e=>{const c=e.target&&e.target.closest?e.target.closest('.cell[data-day]'):null;return c&&c.dataset.day>=today()?c:null};
+  let tch=0;V.addEventListener('touchstart',()=>{tch=Date.now()},{passive:true});L.addEventListener('touchstart',()=>{tch=Date.now()},{passive:true});
   /* 우리가 시작한 끌기만 정리한다(다른 끌기·터치 순서 바꾸기는 건드리지 않는다) */
-  const end=()=>{const was=id;if(!was)return '';id='';clr();window.__drag=false;V.querySelectorAll('.it.dragging').forEach(x=>x.classList.remove('dragging'));return was};
-  V.addEventListener('dragstart',e=>{const li=e.target&&e.target.closest?e.target.closest('.it[data-drag]'):null;if(!li||!dkOn()){id='';return}if(Date.now()-tch<1500){id='';e.preventDefault();return}id=li.dataset.drag;try{e.dataTransfer.setData('text/plain','It-G-Ma');e.dataTransfer.effectAllowed='move'}catch(_){}li.classList.add('dragging');window.__drag=Date.now()});
+  const end=()=>{const was=id;if(!was)return '';id='';wk=false;oy=0;clr();window.__drag=false;V.querySelectorAll('.it.dragging').forEach(x=>x.classList.remove('dragging'));L.querySelectorAll('.ev.dragging').forEach(x=>x.classList.remove('dragging'));return was};
+  /* 주간 시간표의 블록을 끌어 다른 날·시간으로 옮긴다 */
+  L.addEventListener('dragstart',e=>{const b=e.target&&e.target.closest?e.target.closest('.ev[data-ev]'):null;if(!b||!dkOn())return;if(Date.now()-tch<1500){e.preventDefault();return}id=b.dataset.ev;wk=true;oy=b.closest('.tgb')?e.clientY-b.getBoundingClientRect().top:0;try{e.dataTransfer.setData('text/plain','It-G-Ma');e.dataTransfer.effectAllowed='move'}catch(_){}b.classList.add('dragging');window.__drag=Date.now()});
+  L.addEventListener('dragend',()=>{if(end())render()});
+  V.addEventListener('dragstart',e=>{const li=e.target&&e.target.closest?e.target.closest('.it[data-drag]'):null;wk=false;oy=0;if(!li||!dkOn()){id='';return}if(Date.now()-tch<1500){id='';e.preventDefault();return}id=li.dataset.drag;try{e.dataTransfer.setData('text/plain','It-G-Ma');e.dataTransfer.effectAllowed='move'}catch(_){}li.classList.add('dragging');window.__drag=Date.now()});
   V.addEventListener('dragend',()=>{if(end())render()});
   /* 다른 것을 끌기 시작하면 남아 있던 표시를 지운다 */
-  document.addEventListener('dragstart',e=>{if(id&&!(e.target&&e.target.closest&&e.target.closest('#view .it[data-drag]')))end()},true);
-  L.addEventListener('dragover',e=>{if(!id)return;const c=cell(e);if(!c){clr();return}e.preventDefault();try{e.dataTransfer.dropEffect='move'}catch(_){}if(!c.classList.contains('drop')){clr();c.classList.add('drop')}});
+  document.addEventListener('dragstart',e=>{if(id&&!(e.target&&e.target.closest&&e.target.closest('#view .it[data-drag],#dkL .ev[data-ev]')))end()},true);
+  L.addEventListener('dragover',e=>{if(!id)return;const c=cell(e);if(!c){clr();return}e.preventDefault();try{e.dataTransfer.dropEffect='move'}catch(_){}if(!c.classList.contains('drop')){clr();c.classList.add('drop')}
+    /* 시간표에서 끌 때는 놓일 시각을 미리 보여 준다 */
+    const tb=wk&&e.target.closest?e.target.closest('.tgb'):null;let mk=$('dkdrop');
+    if(tb&&c.contains(tb)){const v=slot(tb,e),w=$('dkwk'),rh=+w.dataset.rh||30;if(!mk){mk=document.createElement('i');mk.id='dkdrop';mk.className='tgdrop'}if(mk.parentNode!==tb)tb.appendChild(mk);mk.style.top=Math.round((+v.slice(0,2)*60+ +v.slice(3)-+w.dataset.h0*60)/60*rh)+1+'px';mk.style.height=rh-2+'px';if(mk.textContent!==tShow(v))mk.textContent=tShow(v)}else if(mk)mk.remove()});
   L.addEventListener('dragleave',e=>{if(!L.contains(e.relatedTarget))clr()});
-  L.addEventListener('drop',e=>{const c=cell(e),tid=end();if(!tid)return;e.preventDefault();const t=S.todos.find(x=>x.id===tid);
-    if(!c||!t||t.rid||t.done||!t.later&&t.date===c.dataset.day){render();return}
-    const k=c.dataset.day,was={later:t.later,date:t.date,time:t.time,al:S.alerted?S.alerted[t.id]:undefined};
-    t.later=false;t.date=k;if(S.alerted)delete S.alerted[t.id];save();render();
-    undoNotice(`${dateLabel(k)}로 옮겼어요 · ${t.text}`,()=>{const x=S.todos.find(y=>y.id===tid);if(!x)return;x.later=was.later;x.date=was.date;if(was.time===undefined)delete x.time;else x.time=was.time;if(was.al!==undefined&&S.alerted)S.alerted[tid]=was.al;save();render()});
+  L.addEventListener('drop',e=>{const c=cell(e),cl=a=>wk&&c&&e.target.closest?e.target.closest(a):null,tb=cl('.tgb'),ta=cl('.tga');
+    /* 시간표에서 끈 것: 시간 칸에 놓으면 그 시각으로, '종일' 줄에 놓으면 시간을 빼고, 날짜 머리에 놓으면 날짜만 바꾼다 */
+    let nt=tb&&c.contains(tb)?slot(tb,e):ta?'':undefined;const tid=end();if(!tid)return;e.preventDefault();const t=S.todos.find(x=>x.id===tid);
+    if(t&&t.tms)nt=undefined;
+    if(!c||!t||t.rid||t.done||!t.later&&t.date===c.dataset.day&&(nt===undefined||(nt||undefined)===t.time)){render();return}
+    const k=c.dataset.day,same=!t.later&&t.date===k,was={later:t.later,date:t.date,time:t.time,sn:t.snooze,sd:t.snzD,al:S.alerted?S.alerted[t.id]:undefined};
+    t.later=false;t.date=k;if(S.alerted)delete S.alerted[t.id];
+    if(nt!==undefined){if(nt)t.time=nt;else delete t.time;delete t.snooze;delete t.snzD;if(nt&&k===today()&&nt<=nowHM()&&S.alerted)S.alerted[t.id]=nt}
+    save();render();
+    undoNotice(`${nt===''&&same?'시간을 뺐어요':same?'시간을 '+tShow(nt)+'으로 바꿨어요':dateLabel(k)+(nt?' '+tShow(nt)+'으':'')+'로 옮겼어요'} · ${t.text}`,()=>{const x=S.todos.find(y=>y.id===tid);if(!x)return;x.later=was.later;x.date=was.date;if(was.time===undefined)delete x.time;else x.time=was.time;if(was.sn===undefined)delete x.snooze;else x.snooze=was.sn;if(was.sd===undefined)delete x.snzD;else x.snzD=was.sd;if(S.alerted)delete S.alerted[tid];if(was.al!==undefined&&S.alerted)S.alerted[tid]=was.al;save();render()});
     setTimeout(checkAlarms,400)});
 })();
 /* ---------- 컴퓨터에 앱처럼 설치(지원하는 브라우저에서만 버튼이 보인다) ---------- */
@@ -4058,7 +4154,7 @@ $('alDone').addEventListener('click',()=>{if(cur&&cur.length>1){const yN=cur.som
 $('alSnooze').addEventListener('click',()=>{rollover();const d=new Date(),n=Math.min(23*60+59,d.getHours()*60+d.getMinutes()+10),hm=`${pad(Math.floor(n/60))}:${pad(n%60)}`;
   (cur||[]).forEach(x=>{const t=S.todos.find(y=>y.id===x.id);if(!t||t.done)return;if(eodY(t,today())){t.snooze=`${pad(+hm.slice(0,2)+24)}${hm.slice(2)}`;t.snzD=t.date;delete S.alerted[t.id];return}if(!t.time||t.date!==today()){if(!t.later&&t.date===today()){t.time=hm;delete t.snooze;delete S.alerted[t.id]}return}if(effT(t)===hm)S.alerted[t.id]=hm;else{t.snooze=hm;t.snzD=t.date;delete S.alerted[t.id]}});save();alClose();notice('ok','10분 뒤에 다시 알려줄게요')});
 document.addEventListener('pointerdown',unlockAudio,{once:true});
-setInterval(()=>{if(NAT&&window.__itgBg)return;/* 뒤에 있는 동안엔 날짜 정리를 쉰다: 돌아올 때 위젯 체크를 먼저 넘긴 뒤 resume()에서 한다 */const day=S.lastDay;rollover();const a=document.activeElement,typing=a&&(a.id==='input'||(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest('#view')));if(typing&&S.lastDay===day)drawLock(summary());else render();checkAlarms();if(S.lastDay!==day)natState();cNews()},15000);
+setInterval(()=>{if(NAT&&window.__itgBg)return;/* 뒤에 있는 동안엔 날짜 정리를 쉰다: 돌아올 때 위젯 체크를 먼저 넘긴 뒤 resume()에서 한다 */const day=S.lastDay;rollover();const a=document.activeElement,typing=a&&(a.id==='input'||a.id==='dkGlIn'&&a.value||(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest('#view')));if(typing&&S.lastDay===day)drawLock(summary());else render();checkAlarms();if(S.lastDay!==day)natState();cNews()},15000);
 
 /* ---------- 위젯에서 ○로 체크해 둔 기록 반영 ----------
    기록 하나 = {id, rid?, date, at}. 같은 기록(같은 할 일·같은 누른 시각)은 한 번만 반영한다(wseen) */
@@ -4204,7 +4300,7 @@ function syApply(m){const prev=S,keep={};for(const k of SY_SKIP)if(k in S)keep[k
   try{render();if(S.onboarded)$('ob').classList.remove('on');
     if(fid){const n=$(fid);if(n){if(n.value!==fv)n.value=fv;if(document.activeElement!==n)n.focus()}}}catch(e){}}
 /* 글자를 적는 중이거나 다른 창(할 일 상세 등)이 열려 있으면 받아 온 내용을 입히지 않고 다음 번으로 미룬다 */
-const syHold=()=>{const a=document.activeElement,on=id=>{const e=$(id);return !!(e&&e.classList.contains('on'))};return !!(diaryT||mandT||(a&&a.tagName==='TEXTAREA'&&a.value)||(on('rp')&&$('rp').dataset.kind!=='sy')||on('ob')||on('yay'))};
+const syHold=()=>{const a=document.activeElement,on=id=>{const e=$(id);return !!(e&&e.classList.contains('on'))};return !!(diaryT||mandT||(a&&(a.tagName==='TEXTAREA'||a.id==='dkGlIn')&&a.value)||(on('rp')&&$('rp').dataset.kind!=='sy')||on('ob')||on('yay'))};
 const sySetB=o=>{if(!LS.set('pj:syB',o)){try{localStorage.removeItem('pj:syB')}catch(e){}}};
 const syLabel=()=>{if(!syOK())return;setSync(syErr?'맞추기 기다리는 중':'☁ 다른 기기와 맞춤')};
 function syOff(msg){delete S.sync;syDirty=true;syKeys=null;syCodeNow='';syErr='';try{localStorage.removeItem('pj:syB')}catch(e){}syStore();setSync('이 기기에 저장');if(msg)setTimeout(()=>notice('dup',msg),0);if($('rp').dataset.kind==='sy')syDraw();try{dkDraw()}catch(e){}}
